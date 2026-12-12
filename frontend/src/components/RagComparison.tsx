@@ -98,7 +98,7 @@ export function RagComparison({
       {/* Hop-by-Hop Matrix */}
       <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
         <div className="text-xs font-bold text-slate-200 mb-2">
-          7-Hop Transitive Chain Recovery Matrix
+          {sorted.length}-Hop Transitive Chain Recovery Matrix
         </div>
         <div className="space-y-1.5">
           {sorted.map((node) => {

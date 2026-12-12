@@ -434,7 +434,7 @@ export function App() {
             <div className="text-sm font-extrabold font-mono text-cyan-200 mt-0.5">
               {t.savant_prompt_tokens.toLocaleString()}{' '}
               <span className="text-[11px] font-normal text-emerald-400">
-                toks · {bundle.reconstruction.nodes.length}/7 Hops
+                toks · {bundle.reconstruction.nodes.length} Hops Mapped
               </span>
             </div>
           </div>
@@ -464,7 +464,8 @@ export function App() {
             <div className="text-sm font-extrabold font-mono text-rose-300 mt-0.5">
               {rag.hop_recall_pct}% Recall{' '}
               <span className="text-[11px] font-normal text-rose-200/80">
-                ({rag.hops_recovered.length}/7 hops · P0 Missed)
+                ({rag.hops_recovered.length}/{rag.hops_recovered.length + rag.hops_missed.length} hops ·{' '}
+                {rag.patient_zero_identified ? 'P0 Found' : 'P0 Missed'})
               </span>
             </div>
           </div>

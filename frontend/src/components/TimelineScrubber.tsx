@@ -83,7 +83,7 @@ export function TimelineScrubber({
             }`}
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            <span>{isPlaying ? 'Pause Replay' : 'Replay 21-Day Intrusion'}</span>
+            <span>{isPlaying ? 'Pause Replay' : `Replay Intrusion (${sorted.length} Hops)`}</span>
           </button>
           <button
             onClick={stepNext}
@@ -94,8 +94,8 @@ export function TimelineScrubber({
           </button>
         </div>
 
-        {/* Chronological Hop Stepper */}
-        <div className="flex-1 grid grid-cols-7 gap-1.5 min-w-0">
+        {/* Dynamic N-Hop Chronological Stepper */}
+        <div className="flex-1 flex items-stretch gap-1.5 overflow-x-auto min-w-0 pb-0.5">
           {sorted.map((node) => {
             const active = node.id === selectedNodeId;
             const hopKey = `H${node.hop_number}`;
@@ -108,7 +108,7 @@ export function TimelineScrubber({
               <button
                 key={node.id}
                 onClick={() => onSelectNode(node.id)}
-                className={`px-2 py-1.5 rounded-lg border text-left transition cursor-pointer truncate ${
+                className={`flex-1 min-w-[92px] px-2 py-1.5 rounded-lg border text-left transition cursor-pointer truncate ${
                   active
                     ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-[0_0_12px_rgba(6,182,212,0.28)]'
                     : ragMissed

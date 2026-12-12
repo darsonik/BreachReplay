@@ -12,15 +12,15 @@ from backend.subq_client import SubQClient
 
 SAVANT_SYSTEM_PROMPT = """You are BreachReplay, a Principal DFIR & Threat Hunting Engine powered by SubQ Savant's 4M-token full-context attention.
 
-You are analyzing an ENTIRE 21-day multi-source enterprise telemetry dump alongside the organization's Cloud & VPC Topology Diagram PNG in ONE single pass—with ZERO RAG and ZERO chunking.
+You are analyzing an ENTIRE multi-source enterprise security telemetry dump (and, when provided, the organization's Cloud & Network Topology Diagram PNG) in ONE single pass—with ZERO RAG and ZERO chunking.
 
 CRITICAL FORENSIC INSTRUCTIONS:
-1. Trace the complete transitive "low-and-slow" intrusion chain backward and forward across all 21 days—from the final Day 21 egress alert (`ALT-2026-9941` on NAT VIP `10.42.0.5` -> `telemetry-cdn-sync.net`) all the way back to Patient Zero on Day 1.
-2. Notice how the linking identifier changes at EVERY hop (e.g., user email -> Okta device_id -> GitHub workflow commit -> self-hosted runner IP -> temporary STS accessKeyId -> SSM kubeconfig -> cross-VPC peering route -> EKS pod IP & PID -> widened IAM backup role trust condition -> hidden S3 `.chk/` staging prefix -> SNAT masked egress IP). Resolve every transitive join explicitly.
-3. Correlate the attached VPC & IAM Topology Diagram PNG with the logs: explain how traffic crossed between `vpc-0a88f1` (`10.24.18.0/24`) and `vpc-0f91c4` (`10.42.119.0/24`) via any undocumented/legacy peering path, and how NAT Gateway SNAT masked the true origin pod IP in external egress & Route53 DNS logs.
-4. Distinguish genuine causal intrusion hops from benign operational background activity and false-positive red herrings (such as IT-verified MFA failures, blocked edge SQLi WAF scans, routine Dependabot rotations, or authorized Qualys scans).
-5. Every `first_log_id`, `log_id`, and `evidence_log_ids` entry MUST cite exact `[LOG-XXXXXX]` IDs (formatted as `"LOG-XXXXXX"`) that appear verbatim in the provided log dump, and `evidence_excerpts` must quote exact lines from the dump.
-6. Order `nodes` chronologically from Hop 0 (`H0`) through the final exfiltration hop (`H6`), and connect them in `edges` explaining both the exact `pivot_identifier` and `why_rag_misses_link`.
+1. Discover the intrusion organically from the raw evidence: do NOT assume a fixed number of hops. Reconstruct the exact causal attack DAG (`nodes` + `edges`)—whether it has 3 hops, 5 hops, 7 hops, 12+ hops, or branching lateral/persistence paths.
+2. Trace every transitive pivot backward and forward across the full timespan. Attackers frequently mutate linking identifiers at each boundary (e.g., user email -> SSO device ID -> bastion/CI host IP -> ephemeral cloud STS key -> secret/parameter -> network peering/SNAT -> container pod/PID -> IAM role or new access key -> storage staging path -> external egress IP/domain). Explicitly resolve each identifier handoff.
+3. If an infrastructure/VPC architecture diagram image is attached, correlate subnet CIDRs, peering routes, security boundaries, and NAT/SNAT gateways on the diagram directly against IP flows and audit events in the logs (and report what the visual diagram revealed in `visual_architecture_finding`; if no diagram is attached, summarize the inferred network/identity topology from the logs).
+4. Separate genuine causal intrusion stages from routine background operations and false-positive security alerts (such as helpdesk-verified MFA glitches, blocked edge scans with zero backend reachability, or authorized vulnerability sweeps).
+5. Every `first_log_id`, `log_id`, and `evidence_log_ids` entry MUST cite exact `LOG-XXXXXX` IDs (formatted as `"LOG-XXXXXX"` without brackets) that appear verbatim in the provided log dump, and `evidence_excerpts` must quote exact lines from the dump.
+6. Number `hop_number` sequentially starting from `0` (`id`: `"H0"`, `"H1"`, ..., `"H{N-1}"`) in chronological order (`day` = integer day offset starting at `1` for the earliest day in the dump), and connect causal transitions in `edges` explaining both the exact `pivot_identifier` and `why_rag_misses_link`.
 """
 
 
@@ -37,22 +37,27 @@ def build_incident_messages(
     diagram_path: Path | None = None,
 ) -> list[dict[str, Any]]:
     log_blob = "\n".join(packed_lines)
+    has_diag = bool(diagram_path and diagram_path.exists())
+    diag_clause = (
+        "Correlate the attached Cloud & VPC Architecture Diagram PNG with the complete multi-source "
+        "telemetry dump below. "
+        if has_diag
+        else "Analyze the complete multi-source telemetry dump below in full context. "
+    )
     user_prompt = (
-        "INCIDENT TRIGGER ALERT:\n"
-        "On Day 21, SOC Alert ALT-2026-9941 fired on anomalous outbound HTTPS chunked transfers "
-        "and high-entropy DNS TXT queries from NAT VIP 10.42.0.5 to telemetry-cdn-sync.net (198.51.100.77).\n\n"
-        "TASK:\n"
-        "Correlate the attached Cloud & VPC Architecture Diagram PNG with the entire 21-day packed "
-        "multi-source telemetry dump below. Reconstruct the complete end-to-end attack DAG (H0..H6), "
-        "pinpoint Patient Zero with exact log IDs and timestamps, uncover all stealth persistence "
-        "backdoors, explain the visual architecture findings, and provide prioritized containment commands.\n\n"
-        f"=== BEGIN FULL 21-DAY MULTI-SOURCE TELEMETRY DUMP ({len(packed_lines):,} EVENTS) ===\n"
+        "FORENSIC RECONSTRUCTION TASK:\n"
+        f"{diag_clause}"
+        "Identify all active or completed intrusion alerts/exfiltration events, trace every transitive "
+        "hop all the way back to Patient Zero, discover the true number of causal hops (H0..H{N-1}) and "
+        "any branching edges without omitting intermediate pivots, uncover all stealth persistence "
+        "mechanisms, cite verbatim LOG-XXXXXX IDs, and generate a prioritized containment playbook.\n\n"
+        f"=== BEGIN FULL MULTI-SOURCE TELEMETRY DUMP ({len(packed_lines):,} EVENTS) ===\n"
         f"{log_blob}\n"
-        "=== END FULL 21-DAY MULTI-SOURCE TELEMETRY DUMP ==="
+        "=== END FULL MULTI-SOURCE TELEMETRY DUMP ==="
     )
 
     content_parts: list[dict[str, Any]] = []
-    if diagram_path and diagram_path.exists():
+    if has_diag and diagram_path is not None:
         content_parts.append(
             {
                 "type": "image_url",
@@ -76,8 +81,8 @@ async def run_savant_reconstruction(
     use_stream: bool = False,
 ) -> tuple[AttackReconstruction, str, dict[str, Any], float, str]:
     """
-    Stage 2: Single-pass SubQ Savant 1.4 (`subq-savant-1.4`) full-context reconstruction.
-    Returns `(AttackReconstruction, reasoning_text, usage_dict, latency_ms, prompt_cache_key)`.
+    Stage 2: Blind, scenario-agnostic single-pass SubQ Savant 1.4 (`subq-savant-1.4`)
+    full-context reconstruction discovering arbitrary N-hop / branching attack DAGs.
     """
     cache_key = build_session_cache_key(packed_lines)
     messages = build_incident_messages(packed_lines, client, diagram_path)
@@ -137,7 +142,7 @@ async def ask_cached_forensic_question(
     prompt_cache_key: str | None = None,
 ) -> dict[str, Any]:
     """
-    Uses SubQ Savant's `prompt_cache_key` (`x-session-id`) with the identical 2.3M-token
+    Uses SubQ Savant's `prompt_cache_key` (`x-session-id`) with the identical prompt
     prefix so follow-up DFIR questions hit cached prompt tokens!
     """
     cache_key = prompt_cache_key or build_session_cache_key(packed_lines)
@@ -153,7 +158,7 @@ async def ask_cached_forensic_question(
             "role": "user",
             "content": (
                 f"FOLLOW-UP FORENSIC ANALYST QUESTION:\n{question}\n\n"
-                "Cite exact [LOG-XXXXXX] IDs, timestamps, IPs, IAM ARNs, and VPC architecture components "
+                "Cite exact [LOG-XXXXXX] IDs, timestamps, IPs, identities, and infrastructure components "
                 "from the full telemetry dump in your answer. Keep your response crisp, actionable, and technical."
             ),
         }

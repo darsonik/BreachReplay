@@ -202,22 +202,20 @@ function AttackGraphInner({
     [nodes]
   );
 
-  // Clean 2-tier left-to-right staggered forensic DAG layout so all 7 cards fit 16:9 cleanly
+  // Dynamic N-hop & branching DAG layout: computes balanced multi-row grid / staggered tiers for any N (1..20+)
   const flowNodes: Node<HopNodeData>[] = useMemo(() => {
-    const positions = [
-      { x: 30, y: 30 },
-      { x: 390, y: 30 },
-      { x: 750, y: 30 },
-      { x: 1110, y: 30 },
-      { x: 210, y: 315 },
-      { x: 630, y: 315 },
-      { x: 1050, y: 315 },
-    ];
+    const n = sortedNodes.length;
+    const cols = n <= 4 ? Math.max(1, n) : Math.min(4, Math.ceil(n / 2));
 
     return sortedNodes.map((hop, idx) => {
-      const pos = positions[idx] || {
-        x: (idx % 4) * 360 + 30,
-        y: Math.floor(idx / 4) * 285 + 30,
+      const row = Math.floor(idx / cols);
+      const colInRow = idx % cols;
+      const itemsInThisRow = Math.min(cols, n - row * cols);
+      // Center shorter bottom rows nicely for balanced 16:9 presentation
+      const rowOffset = ((cols - itemsInThisRow) * 360) / 2;
+      const pos = {
+        x: 30 + rowOffset + colInRow * 360,
+        y: 30 + row * 285,
       };
       const hopKey = `H${hop.hop_number}`;
       const isRagRecovered =

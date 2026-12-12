@@ -150,18 +150,6 @@ async def execute_full_breach_pipeline(
         }
     )
 
-    # Run Hybrid Vector + BM25 RAG Baseline
-    await emit({"stage": "rag_start", "message": "Running Hybrid BM25 + Dense Vector RRF baseline..."})
-    rag_result = run_hybrid_rag_baseline(dataset)
-    await emit(
-        {
-            "stage": "rag_done",
-            "hop_recall_pct": rag_result.hop_recall_pct,
-            "hops_recovered": rag_result.hops_recovered,
-            "hops_missed": rag_result.hops_missed,
-        }
-    )
-
     # Stage 1: SubQ Snap 1.3 Parallel Context Triage & Noise Packing
     await emit(
         {
@@ -187,11 +175,11 @@ async def execute_full_breach_pipeline(
         }
     )
 
-    # Stage 2: SubQ Savant 1.4 Single-Pass Full-Incident Reconstruction
+    # Stage 2: SubQ Savant 1.4 Single-Pass Full-Incident Reconstruction (Dynamic N-Hop Discovery)
     await emit(
         {
             "stage": "savant_stage2_start",
-            "message": f"Feeding {packed_tokens:,} tokens + VPC topology PNG to {settings.savant_model} in ONE request...",
+            "message": f"Feeding {packed_tokens:,} tokens to {settings.savant_model} in ONE request (blind N-hop discovery)...",
         }
     )
 
@@ -222,6 +210,18 @@ async def execute_full_breach_pipeline(
             "prompt_tokens": prompt_toks,
             "reasoning_tokens": reasoning_toks,
             "latency_ms": savant_ms,
+        }
+    )
+
+    # Run Hybrid Vector + BM25 RAG Baseline (evaluates against ground-truth or Savant's discovered N hops)
+    await emit({"stage": "rag_start", "message": "Running Hybrid BM25 + Dense Vector RRF baseline..."})
+    rag_result = run_hybrid_rag_baseline(dataset, discovered_reconstruction=reconstruction)
+    await emit(
+        {
+            "stage": "rag_done",
+            "hop_recall_pct": rag_result.hop_recall_pct,
+            "hops_recovered": rag_result.hops_recovered,
+            "hops_missed": rag_result.hops_missed,
         }
     )
 
