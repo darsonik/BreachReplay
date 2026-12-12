@@ -1,0 +1,9 @@
+[LOG-000001] 2026-12-01T08:11:02Z OKTA_SSO event=user.session.start outcome=SUCCESS actor="d.kim@acmecorp.io" client_ip="192.0.2.44" mfa="webauthn" app="aws-sso"
+[LOG-000002] 2026-12-01T08:14:19Z KUBE_PROBE cluster="eks-analytics-prod" probe="liveness" pod="envoy-proxy-01" pod_ip="10.42.119.16" path="/healthz" status=200 latency_ms=1 msg="ok_steady_state_heartbeat"
+[LOG-000003] 2026-12-01T09:02:10Z OKTA_SSO event=oauth2.token.refresh outcome=SUCCESS actor="s.contractor@vendor-ops.io" client_ip="45.133.19.82" device_id="okta-dv-ext91" scope="aws:ssm github:packages" policy_note="contractor_grace_window"
+[LOG-000004] 2026-12-01T09:05:44Z AWS_CLOUDTRAIL eventName=StartSession eventSource=ssm.amazonaws.com user="s.contractor@vendor-ops.io" sourceIPAddress="45.133.19.82" target="i-0f99182bastion" sessionId="ssm-sess-8821a"
+[LOG-000005] 2026-12-02T01:18:33Z EDR_PROC host="i-0f99182bastion" local_ip="10.24.8.15" user="ssm-user" pid=9912 cmdline="aws secretsmanager get-secret-value --secret-id prod/stripe-settlement-key --region us-west-2"
+[LOG-000006] 2026-12-02T01:19:01Z AWS_CLOUDTRAIL eventName=GetSecretValue eventSource=secretsmanager.amazonaws.com sourceIPAddress="10.24.8.15" secretId="prod/stripe-settlement-key" accessKeyId="ASIA33BASTION991"
+[LOG-000007] 2026-12-03T03:40:12Z AWS_CLOUDTRAIL eventName=CreateAccessKey eventSource=iam.amazonaws.com sourceIPAddress="10.24.8.15" targetUser="svc-ledger-auditor" newAccessKeyId="AKIA77PERSIST009"
+[LOG-000008] 2026-12-04T04:12:55Z S3_DATA eventName=GetObject bucket="acme-fin-settlements-prod" key="2026-q4/wire-batches.csv.gz" accessKeyId="AKIA77PERSIST009" sourceIPAddress="198.51.100.214" bytesTransferredOut=88412900
+[LOG-000009] 2026-12-04T04:13:10Z SOC_ALERT alert_id="ALT-CUSTOM-401" severity="HIGH" summary="External IP 198.51.100.214 downloaded 88 MB wire-batches.csv.gz from s3://acme-fin-settlements-prod using svc-ledger-auditor. Initial compromise path UNKNOWN."

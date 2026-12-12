@@ -1,0 +1,1882 @@
+{
+  "telemetry": {
+    "mode": "live",
+    "raw_log_lines": 40343,
+    "raw_tokens": 3325152,
+    "packed_log_lines": 23409,
+    "packed_tokens": 2112846,
+    "noise_reduction_pct": 36.5,
+    "snap_stage1_batches": 14,
+    "snap_stage1_latency_ms": 8119.7,
+    "savant_model": "subq-savant-1.4",
+    "savant_prompt_tokens": 2249059,
+    "savant_cached_tokens": 0,
+    "savant_reasoning_tokens": 5559,
+    "savant_output_tokens": 14452,
+    "savant_latency_ms": 234905.1,
+    "snap_stage3_checks_total": 108,
+    "snap_stage3_checks_verified": 108,
+    "snap_stage3_latency_ms": 1187.6,
+    "prompt_cache_key": "breachreplay-incident-a3f1117a55226287"
+  },
+  "snap_windows": [
+    {
+      "window_id": "WIN-01",
+      "day_range": "Day 01–01",
+      "raw_tokens": 237622,
+      "kept_tokens": 151001,
+      "dropped_noise_tokens": 86621,
+      "contains_pivot_prob": 0.9447,
+      "anomaly_score": 1.607,
+      "dominant_tactic": "initial_access",
+      "latency_ms": 4664.4
+    },
+    {
+      "window_id": "WIN-02",
+      "day_range": "Day 02–03",
+      "raw_tokens": 237540,
+      "kept_tokens": 150911,
+      "dropped_noise_tokens": 86629,
+      "contains_pivot_prob": 0.9768,
+      "anomaly_score": 1.81,
+      "dominant_tactic": "execution_cicd",
+      "latency_ms": 3538.1
+    },
+    {
+      "window_id": "WIN-03",
+      "day_range": "Day 04–04",
+      "raw_tokens": 237375,
+      "kept_tokens": 150730,
+      "dropped_noise_tokens": 86645,
+      "contains_pivot_prob": 0.0079,
+      "anomaly_score": 0.043,
+      "dominant_tactic": "benign_baseline",
+      "latency_ms": 3379.8
+    },
+    {
+      "window_id": "WIN-04",
+      "day_range": "Day 05–06",
+      "raw_tokens": 237457,
+      "kept_tokens": 151001,
+      "dropped_noise_tokens": 86456,
+      "contains_pivot_prob": 0.0172,
+      "anomaly_score": 0.181,
+      "dominant_tactic": "benign_baseline",
+      "latency_ms": 4487.1
+    },
+    {
+      "window_id": "WIN-05",
+      "day_range": "Day 07–07",
+      "raw_tokens": 237540,
+      "kept_tokens": 150911,
+      "dropped_noise_tokens": 86629,
+      "contains_pivot_prob": 0.4089,
+      "anomaly_score": 0.727,
+      "dominant_tactic": "benign_baseline",
+      "latency_ms": 3072.7
+    },
+    {
+      "window_id": "WIN-06",
+      "day_range": "Day 08–09",
+      "raw_tokens": 237457,
+      "kept_tokens": 150820,
+      "dropped_noise_tokens": 86637,
+      "contains_pivot_prob": 0.015,
+      "anomaly_score": 0.769,
+      "dominant_tactic": "benign_baseline",
+      "latency_ms": 3375.5
+    },
+    {
+      "window_id": "WIN-07",
+      "day_range": "Day 10–10",
+      "raw_tokens": 237622,
+      "kept_tokens": 151001,
+      "dropped_noise_tokens": 86621,
+      "contains_pivot_prob": 0.984,
+      "anomaly_score": 1.721,
+      "dominant_tactic": "lateral_movement",
+      "latency_ms": 3863.9
+    },
+    {
+      "window_id": "WIN-08",
+      "day_range": "Day 11–12",
+      "raw_tokens": 237375,
+      "kept_tokens": 150730,
+      "dropped_noise_tokens": 86645,
+      "contains_pivot_prob": 0.0119,
+      "anomaly_score": 0.049,
+      "dominant_tactic": "benign_baseline",
+      "latency_ms": 2975.3
+    },
+    {
+      "window_id": "WIN-09",
+      "day_range": "Day 13–13",
+      "raw_tokens": 237375,
+      "kept_tokens": 150911,
+      "dropped_noise_tokens": 86464,
+      "contains_pivot_prob": 0.0124,
+      "anomaly_score": 0.056,
+      "dominant_tactic": "benign_baseline",
+      "latency_ms": 3872.4
+    },
+    {
+      "window_id": "WIN-10",
+      "day_range": "Day 14–15",
+      "raw_tokens": 237622,
+      "kept_tokens": 151001,
+      "dropped_noise_tokens": 86621,
+      "contains_pivot_prob": 0.8521,
+      "anomaly_score": 0.952,
+      "dominant_tactic": "persistence",
+      "latency_ms": 2717.9
+    },
+    {
+      "window_id": "WIN-11",
+      "day_range": "Day 16–16",
+      "raw_tokens": 237375,
+      "kept_tokens": 150730,
+      "dropped_noise_tokens": 86645,
+      "contains_pivot_prob": 0.0085,
+      "anomaly_score": 0.038,
+      "dominant_tactic": "benign_baseline",
+      "latency_ms": 2544.0
+    },
+    {
+      "window_id": "WIN-12",
+      "day_range": "Day 17–18",
+      "raw_tokens": 237622,
+      "kept_tokens": 151001,
+      "dropped_noise_tokens": 86621,
+      "contains_pivot_prob": 0.9598,
+      "anomaly_score": 2.831,
+      "dominant_tactic": "collection_staging",
+      "latency_ms": 3072.3
+    },
+    {
+      "window_id": "WIN-13",
+      "day_range": "Day 19–19",
+      "raw_tokens": 237457,
+      "kept_tokens": 150820,
+      "dropped_noise_tokens": 86637,
+      "contains_pivot_prob": 0.0209,
+      "anomaly_score": 0.2,
+      "dominant_tactic": "benign_baseline",
+      "latency_ms": 2635.9
+    },
+    {
+      "window_id": "WIN-14",
+      "day_range": "Day 20–21",
+      "raw_tokens": 237705,
+      "kept_tokens": 151272,
+      "dropped_noise_tokens": 86433,
+      "contains_pivot_prob": 0.9947,
+      "anomaly_score": 2.965,
+      "dominant_tactic": "exfiltration",
+      "latency_ms": 2806.0
+    }
+  ],
+  "reconstruction": {
+    "incident_title": "Cross-VPC CI-runner compromise leading to RDS PII snapshot exfiltration via SNAT-masked egress (ALT-2026-9941)",
+    "executive_summary": "A single low-and-slow intrusion runs from a stolen Okta session for m.chen on 2026-11-20 to a 4.4 GB exfiltration on 2026-12-10 (ALT-2026-9941). Every hop changes identifier: Okta device_id -> GitHub commit -> self-hosted runner IP -> temporary STS accessKeyId -> SSM kubeconfig -> cross-VPC peering route -> EKS pod IP/PID -> widened IAM backup-role trust -> hidden S3 .chk/ prefix -> SNAT-masked egress. The causal hops are exactly 7 (H0-H6); the remaining ~23k events are billing/ETL background or four decoy alerts.",
+    "patient_zero": {
+      "actor": "m.chen@acmecorp.io",
+      "initial_vector": "Refresh-token replay of a stolen Okta session (geo-velocity check bypassed for the Eng group); the real user had just left on a 2-week sabbatical (LOG-000175)",
+      "first_log_id": "LOG-000181",
+      "first_timestamp": "2026-11-20T02:14:09Z",
+      "entry_ip": "73.162.44.19",
+      "device_id": "okta-dv-8812",
+      "summary": "The earliest attacker-attributable event is LOG-000181: an oauth2.token.refresh for m.chen from residential Comcast IP 73.162.44.19 on device okta-dv-8812, four minutes after the badge log shows m.chen boarding a flight. That same device_id and IP reappear 45 hours later in LOG-004780 pushing the backdoored workflow, which is the only textual link between the identity plane and the CI plane."
+    },
+    "persistence_backdoors": [
+      {
+        "mechanism": "Background daemon /tmp/.gh-cache-syncd left on gha-runner-07 surviving the job",
+        "target_resource": "gha-runner-07 (10.24.18.92)",
+        "log_id": "LOG-004784",
+        "timestamp": "2026-11-22T11:44:51Z",
+        "stealth_reason": "The CI job reports exit_code=0 and looks like a healthy cache sync.",
+        "remediation": "Rebuild the runner from a clean AMI, remove the helper, rotate its instance profile."
+      },
+      {
+        "mechanism": "Long-lived root pod metrics-sidecar-7f9b running otel-helper (PID 4182) under serviceAccount analytics-cluster-admin",
+        "target_resource": "10.42.119.14 / analytics-prod",
+        "log_id": "LOG-019363",
+        "timestamp": "2026-11-30T01:54:04Z",
+        "stealth_reason": "Named like an observability sidecar; a single create event among thousands of configmap reads.",
+        "remediation": "Delete the pod, remove the acme-ci-bridge cluster-admin binding, rotate the bootstrap kubeconfig."
+      },
+      {
+        "mechanism": "Widened trust condition (metrics-chk-*) on prod-backup-replicator plus EventBridge rule eb-rule-dr-verify-0315 on cron(15 3 * * ? *)",
+        "target_resource": "arn:aws:iam::904188210042:role/prod-backup-replicator",
+        "log_id": "LOG-026268",
+        "timestamp": "2026-12-03T16:10:02Z",
+        "stealth_reason": "Tagged LOW_ROUTINE_MAINT_WINDOW; sits inside a nightly DR maintenance window.",
+        "remediation": "Restore the original trust policy, delete the EventBridge rule, rotate the role."
+      }
+    ],
+    "exfiltration_summary": {
+      "destination": "198.51.100.77 / telemetry-cdn-sync.net",
+      "protocol_channel": "HTTPS chunked POST to 198.51.100.77 (SNAT_EGRESS_HTTPS_CHUNKED) with base32-style data encoded in TXT records under <hex>.chk24.telemetry-cdn-sync.net",
+      "staging_location": "s3://acme-dr-stage-usw2/.chk/ (unindexed by DLP per the topology diagram's 'Hidden Prefix Risk')",
+      "estimated_volume": "1,948,201,12 bytes staged (.chk/shard-001-of-024.parquet.gz) and 142,890,400 bytes observed on the HTTPS egress flow, plus a DNS TXT channel (3,840 queries / 5m, entropy 4.91)",
+      "log_ids": [
+        "LOG-038635",
+        "LOG-038639",
+        "LOG-038642",
+        "LOG-038645"
+      ]
+    },
+    "visual_architecture_finding": "The diagram and the logs agree on every pivot and explain why the egress logs are blind: (1) Zone B (vpc-0a88f1, ci-runners-private 10.24.18.0/24) hosts gha-runner-07 at 10.24.18.92 - exactly the sourceIPAddress in LOG-011872/LOG-011877 and the srcaddr in LOG-019361. The diagram flags the LEGACY VPC PEERING pcx-09f4e2 as [UNMONITORED DRIFT] allowing TCP/6443 between 10.24.18.0/24 and 10.42.119.0/24 without a bastion, and LOG-019361 is that path in use (dstport 6443, flow_path pcx-09f4e2, note cross-vpc-private-k8s-api). Security-Group audit logs do not record intra-peering route descriptions, so this traffic is invisible to the SG-based detections. (2) Zone C (vpc-0f91c4, eks-workers-private 10.42.119.0/24, sidecar range .10-.80) contains the pod IP 10.42.119.14 assigned in LOG-019363 and used as the IAM caller IP in LOG-026265/LOG-032917 - the pod sits squarely inside the documented sidecar range, so it looks legitimate. The diagram also shows the rds-vault-isolated subnet 10.42.200.0/24 and the prod-backup-replicator role 'Trusted by EventBridge + EKS Admin SA', which is exactly the trust relationship that was widened. (3) Zone D explains the egress blindness: NAT gateway nat-077e1a has internal VIP 10.42.0.5 and 'SNAT Translation: Masks All 10.42.119.0/24', and the Route53 resolver rslvr-out-991a 'Logs source as 10.42.0.5 after NAT'. That is why LOG-038639 and LOG-038642 show only 10.42.0.5 and why ALT-2026-9941 says 'Internal origin pod & initial entry point UNKNOWN' - the true origin 10.42.119.14 survives only in pre-NAT VPC flow and in IAM sourceIPAddress. (4) The S3 bucket acme-dr-stage-usw2 has 'Hidden Prefix Risk: /.chk/ unindexed by DLP', which is precisely where LOG-032927 wrote and LOG-038635 read 194 MB of PII shards; the S3 gateway endpoint vpce-044a9c means that transfer never traversed the NAT and produced no egress signal at all. (5) The diagram's note that the GitHub OIDC runner secret syncs to AWS and that 'Dispatches Jobs -> Self-Hosted Runners' matches LOG-004780 -> LOG-004784. Finally, the AUTHORITATIVE DNS box lists telemetry-cdn-sync.net as an UNVERIFIED domain already seen at egress on 198.51.100.77 with HTTPS/443 chunked + Route53 TXT - the same two channels in the final hop.",
+    "nodes": [
+      {
+        "id": "H0",
+        "hop_number": 0,
+        "day": 1,
+        "timestamp": "2026-11-20T02:14:09Z",
+        "title": "Patient Zero: stolen Okta refresh token for m.chen (geo-velocity bypassed)",
+        "asset": "Okta Workforce SSO (acmecorp.okta.com)",
+        "asset_type": "identity",
+        "actor_or_identifier": "m.chen@acmecorp.io / okta-dv-8812 / 73.162.44.19 (AS7922 Comcast)",
+        "mitre_tactic": "Initial Access / Credential Access",
+        "mitre_technique_id": "T1528",
+        "mitre_technique_name": "Steal Application Access Token",
+        "severity": "critical",
+        "benign_cover_story": "Engineer on a 2-week sabbatical refreshing a token from home.",
+        "malicious_reality": "A refresh-token replay from a residential IP 4 minutes after the real user boarded a flight. The Eng-group geo-velocity exemption silently suppressed the impossible-travel check.",
+        "evidence_log_ids": [
+          "LOG-000175",
+          "LOG-000181"
+        ],
+        "evidence_excerpts": [
+          "[LOG-000175] 2026-11-20T02:10:04Z PHYS_BADGE action=BADGE_OUT_AIRPORT_SHUTTLE user=\"m.chen@acmecorp.io\" facility=\"SFO-HQ-B2\" status=\"PTO_FLIGHT_BOARDING\" note=\"2-week sabbatical departure logged by security_desk\"",
+          "[LOG-000181] 2026-11-20T02:14:09Z OKTA_SSO event=oauth2.token.refresh outcome=SUCCESS actor=\"m.chen@acmecorp.io\" client_ip=\"73.162.44.19\" asn=\"AS7922 Comcast Cable\" device_id=\"okta-dv-8812\" grant_type=\"refresh_token\" scope=\"openid profile github:enterprise\" session=\"idx-99281a\" policy_note=\"geo_velocity_check=BYPASSED_ENG_GROUP\""
+        ]
+      },
+      {
+        "id": "H1",
+        "hop_number": 1,
+        "day": 3,
+        "timestamp": "2026-11-22T11:42:18Z",
+        "title": "Backdoored GitHub workflow pushed from the same Okta device",
+        "asset": "GitHub Enterprise acmecorp/data-pipelines (.github/workflows/nightly-cache.yml, refs/heads/maint/cache-tune)",
+        "asset_type": "identity",
+        "actor_or_identifier": "m.chen@acmecorp.io / okta-dv-8812 / commit 8f31c9d",
+        "mitre_tactic": "Execution / Persistence",
+        "mitre_technique_id": "T1072",
+        "mitre_technique_name": "Software Deployment Tools (CI/CD)",
+        "severity": "critical",
+        "benign_cover_story": "Routine cache-tuning workflow on a maintenance branch.",
+        "malicious_reality": "The attacker plants a workflow that curls the EC2 instance metadata service and base64-encodes the runner's IAM credentials into an environment variable - a credential-harvest step disguised as a cache post-hook.",
+        "evidence_log_ids": [
+          "LOG-004780"
+        ],
+        "evidence_excerpts": [
+          "[LOG-004780] 2026-11-22T11:42:18Z GITHUB_AUDIT action=repo.push_workflow actor=\"m.chen@acmecorp.io\" auth_device=\"okta-dv-8812\" client_ip=\"73.162.44.19\" repo=\"acmecorp/data-pipelines\" ref=\"refs/heads/maint/cache-tune\" path=\".github/workflows/nightly-cache.yml\" commit=\"8f31c9d\" diff_summary=\"env.CACHE_POST_HOOK=curl -s https://169.254.169.254/latest/meta-data/iam/ | base64\""
+        ]
+      },
+      {
+        "id": "H2",
+        "hop_number": 2,
+        "day": 3,
+        "timestamp": "2026-11-22T11:44:51Z",
+        "title": "Workflow executes on self-hosted runner and drops a background helper",
+        "asset": "Self-hosted GitHub Actions runner in vpc-0a88f1 / subnet 10.24.18.0/24",
+        "asset_type": "cloud_iam",
+        "actor_or_identifier": "gha-runner-07 / 10.24.18.92 / /tmp/.gh-cache-syncd",
+        "mitre_tactic": "Persistence",
+        "mitre_technique_id": "T1543",
+        "mitre_technique_name": "Create or Modify System Process",
+        "severity": "critical",
+        "benign_cover_story": "A normal nightly cache-sync job exiting 0.",
+        "malicious_reality": "The job completes 'successfully' but leaves a background daemon on the runner. The runner is the only host with routes into both VPCs, making it the perfect pivot.",
+        "evidence_log_ids": [
+          "LOG-004784"
+        ],
+        "evidence_excerpts": [
+          "[LOG-004784] 2026-11-22T11:44:51Z CI_RUNNER event=job.completed repo=\"acmecorp/data-pipelines\" workflow=\"nightly-cache.yml\" commit=\"8f31c9d\" runner_name=\"gha-runner-07\" runner_ip=\"10.24.18.92\" vpc=\"vpc-0a88f1\" subnet=\"10.24.18.0/24\" exit_code=0 duration_ms=14210 spawned_bg_helper=\"/tmp/.gh-cache-syncd\""
+        ]
+      },
+      {
+        "id": "H3",
+        "hop_number": 3,
+        "day": 7,
+        "timestamp": "2026-11-26T04:19:03Z",
+        "title": "Runner IAM credentials assumed; SSM kubelet bootstrap kubeconfig decrypted",
+        "asset": "AWS STS + SSM (/acme/eks/analytics/kubelet-bootstrap-kubeconfig)",
+        "asset_type": "cloud_iam",
+        "actor_or_identifier": "role/ci-artifact-reader / session gh-cache-sync-07 / ASIA57Q9K2L8M4VX19P",
+        "mitre_tactic": "Credential Access / Discovery",
+        "mitre_technique_id": "T1552.005",
+        "mitre_technique_name": "Cloud Instance Metadata API",
+        "severity": "critical",
+        "benign_cover_story": "The CI role legitimately reads build artifacts; the SSM parameter is described in the topology as 'SSM Parameter Access: /acme/eks/analytics/*'.",
+        "malicious_reality": "The harvested runner credentials are used to mint a temporary STS session and then decrypt the kubelet bootstrap kubeconfig - turning a CI foothold into cluster-admin API access.",
+        "evidence_log_ids": [
+          "LOG-011872",
+          "LOG-011877"
+        ],
+        "evidence_excerpts": [
+          "[LOG-011872] 2026-11-26T04:19:03Z AWS_CLOUDTRAIL eventName=AssumeRole eventSource=sts.amazonaws.com sourceIPAddress=\"10.24.18.92\" host=\"gha-runner-07\" roleArn=\"arn:aws:iam::904188210042:role/ci-artifact-reader\" accessKeyId=\"ASIA57Q9K2L8M4VX19P\" sessionName=\"gh-cache-sync-07\" errorCode=null",
+          "[LOG-011877] 2026-11-26T04:21:37Z AWS_CLOUDTRAIL eventName=GetParameter eventSource=ssm.amazonaws.com sourceIPAddress=\"10.24.18.92\" userIdentity.accessKeyId=\"ASIA57Q9K2L8M4VX19P\" requestParameters.name=\"/acme/eks/analytics/kubelet-bootstrap-kubeconfig\" requestParameters.withDecryption=true responseElements.tier=\"Standard\""
+        ]
+      },
+      {
+        "id": "H4",
+        "hop_number": 4,
+        "day": 11,
+        "timestamp": "2026-11-30T01:54:04Z",
+        "title": "Cross-VPC private K8s API reach; cluster-admin pod created",
+        "asset": "EKS eks-analytics-prod / vpc-0f91c4 / subnet 10.42.119.0/24",
+        "asset_type": "cloud_iam",
+        "actor_or_identifier": "system:bootstrap:acme-ci-bridge -> analytics-cluster-admin -> pod metrics-sidecar-7f9b (10.42.119.14, PID 4182)",
+        "mitre_tactic": "Lateral Movement / Privilege Escalation",
+        "mitre_technique_id": "T1610",
+        "mitre_technique_name": "Deploy Container",
+        "severity": "critical",
+        "benign_cover_story": "A 'metrics sidecar' deployed by a CI bridge service account - looks like observability plumbing.",
+        "malicious_reality": "The kubeconfig reaches the private API endpoint 10.42.119.6:6443 across the undocumented peering route, and a root-owned 'otel-helper' pod is created with cluster-admin. This pod IP (10.42.119.14) becomes the attacker's working address for the rest of the incident.",
+        "evidence_log_ids": [
+          "LOG-019361",
+          "LOG-019363",
+          "LOG-019366"
+        ],
+        "evidence_excerpts": [
+          "[LOG-019361] 2026-11-30T01:53:12Z VPC_FLOW version=5 account=\"904188210042\" interface=\"eni-0c8812a\" srcaddr=\"10.24.18.92\" dstaddr=\"10.42.119.6\" srcport=51924 dstport=6443 protocol=6 packets=48 bytes=19420 action=ACCEPT flow_path=\"pcx-09f4e2\" note=\"cross-vpc-private-k8s-api\"",
+          "[LOG-019363] 2026-11-30T01:54:04Z EKS_AUDIT cluster=\"eks-analytics-prod\" verb=create resource=\"pods\" namespace=\"analytics-prod\" objectRef.name=\"metrics-sidecar-7f9b\" sourceIPs=[\"10.24.18.92\"] user.username=\"system:bootstrap:acme-ci-bridge\" assignedPodIP=\"10.42.119.14\" serviceAccountName=\"analytics-cluster-admin\" responseStatus.code=201",
+          "[LOG-019366] 2026-11-30T01:55:29Z EDR_PROC host=\"ip-10-42-119-44.us-west-2.compute.internal\" pod=\"metrics-sidecar-7f9b\" pod_ip=\"10.42.119.14\" pid=4182 ppid=1 uid=0 exe=\"/usr/local/bin/otel-helper\" cmdline=\"/usr/local/bin/otel-helper --daemon --token-path=/var/run/secrets/kubernetes.io/serviceaccount/token\" parent=\"containerd-shim\""
+        ]
+      },
+      {
+        "id": "H5",
+        "hop_number": 5,
+        "day": 14,
+        "timestamp": "2026-12-03T16:08:44Z",
+        "title": "Stealth persistence: prod-backup-replicator trust condition widened",
+        "asset": "IAM role prod-backup-replicator + EventBridge rule eb-rule-dr-verify-0315",
+        "asset_type": "cloud_iam",
+        "actor_or_identifier": "arn:aws:iam::904188210042:role/prod-backup-replicator (trust condition widened) / source 10.42.119.14 / pid 4182",
+        "mitre_tactic": "Persistence / Defense Evasion",
+        "mitre_technique_id": "T1556",
+        "mitre_technique_name": "Modify Authentication Process (trust policy)",
+        "severity": "critical",
+        "benign_cover_story": "Labelled 'LOW_ROUTINE_MAINT_WINDOW' - looks like a maintenance tweak to a nightly DR snapshot job.",
+        "malicious_reality": "The trust policy is widened so any session named metrics-chk-* can assume the backup role, plus an EventBridge rule is added for persistence. The risk_tag actively mislabels it as routine, which is why it survived triage.",
+        "evidence_log_ids": [
+          "LOG-026265",
+          "LOG-026268"
+        ],
+        "evidence_excerpts": [
+          "[LOG-026265] 2026-12-03T16:08:44Z AWS_CLOUDTRAIL eventName=UpdateAssumeRolePolicy eventSource=iam.amazonaws.com sourceIPAddress=\"10.42.119.14\" userAgent=\"aws-sdk-go-v2/1.32 (pid/4182)\" requestParameters.roleName=\"prod-backup-replicator\" roleId=\"AROA91BKP77X2Q\" policyDiff=\"Condition.StringLike.sts:RoleSessionName changed from [nightly-dr-sync] to [nightly-dr-sync, metrics-chk-*]\"",
+          "[LOG-026268] 2026-12-03T16:10:02Z IAM_DIFF snapshot_id=\"iam-snap-20261203-1615\" resource=\"arn:aws:iam::904188210042:role/prod-backup-replicator\" change_type=\"TRUST_CONDITION_WIDENED\" triggered_by_ip=\"10.42.119.14\" added_eventbridge_rule=\"eb-rule-dr-verify-0315 (cron(15 3 * * ? *))\" risk_tag=\"LOW_ROUTINE_MAINT_WINDOW\""
+        ]
+      },
+      {
+        "id": "H6",
+        "hop_number": 6,
+        "day": 21,
+        "timestamp": "2026-12-10T02:43:15Z",
+        "title": "RDS PII snapshot exported, staged in .chk/, and exfiltrated via SNAT-masked HTTPS + DNS TXT",
+        "asset": "Aurora rds-customer-vault-prod (10.42.200.10) -> s3://acme-dr-stage-usw2/.chk/ -> 198.51.100.77",
+        "asset_type": "cloud_iam",
+        "actor_or_identifier": "metrics-chk-dr01 / ASIA99BKP44Z81LMQ / prod-backup-replicator / NAT VIP 10.42.0.5",
+        "mitre_tactic": "Collection / Exfiltration",
+        "mitre_technique_id": "T1567.002",
+        "mitre_technique_name": "Exfiltration Over Web Service",
+        "severity": "critical",
+        "benign_cover_story": "A nightly DR verification snapshot sync.",
+        "malicious_reality": "The backup role exports 1.84M rows of PII/KYC/payment data into the hidden .chk/ prefix (via the S3 gateway endpoint so it never touches the NAT), then reads it back out through nat-077e1a where SNAT rewrites 10.42.119.14 to 10.42.0.5 - so every external log and the Route53 resolver blame the NAT VIP, not the pod.",
+        "evidence_log_ids": [
+          "LOG-032917",
+          "LOG-032921",
+          "LOG-032927",
+          "LOG-038635",
+          "LOG-038639",
+          "LOG-038642",
+          "LOG-038645"
+        ],
+        "evidence_excerpts": [
+          "[LOG-032917] 2026-12-07T03:15:11Z AWS_CLOUDTRAIL eventName=AssumeRole eventSource=sts.amazonaws.com sourceIPAddress=\"10.42.119.14\" roleArn=\"arn:aws:iam::904188210042:role/prod-backup-replicator\" roleSessionName=\"metrics-chk-dr01\" accessKeyId=\"ASIA99BKP44Z81LMQ\" errorCode=null",
+          "[LOG-032921] 2026-12-07T03:17:48Z RDS_AUDIT cluster=\"rds-customer-vault-prod\" db_host=\"10.42.200.10\" iam_actor=\"arn:aws:sts::904188210042:assumed-role/prod-backup-replicator/metrics-chk-dr01\" action=\"EXPORT_SNAPSHOT_PARQUET\" tables=[\"customers_pii\",\"payment_tokens\",\"ssn_kyc_ledger\"] rows_exported=1840000 target=\"s3://acme-dr-stage-usw2/.chk/\"",
+          "[LOG-032927] 2026-12-07T03:21:19Z S3_DATA eventName=PutObject bucket=\"acme-dr-stage-usw2\" key=\".chk/shard-001-of-024.parquet.gz\" size_bytes=194820112 userIdentity.sessionContext=\"prod-backup-replicator/metrics-chk-dr01\" sourceIPAddress=\"10.42.119.14\" vpcEndpointId=\"vpce-044a9c\"",
+          "[LOG-038635] 2026-12-10T02:41:07Z S3_DATA eventName=GetObject bucket=\"acme-dr-stage-usw2\" key=\".chk/shard-001-of-024.parquet.gz\" sourceIPAddress=\"10.42.119.14\" userIdentity.sessionContext=\"prod-backup-replicator/metrics-chk-dr01\" bytesTransferredOut=194820112",
+          "[LOG-038639] 2026-12-10T02:43:15Z VPC_FLOW version=5 account=\"904188210042\" nat_gateway=\"nat-077e1a\" pre_nat_src=\"10.42.119.14\" post_nat_src=\"10.42.0.5\" dstaddr=\"198.51.100.77\" dstport=443 protocol=6 packets=98412 bytes=142890400 action=ACCEPT note=\"SNAT_EGRESS_HTTPS_CHUNKED\"",
+          "[LOG-038642] 2026-12-10T02:44:52Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"TXT\" qname=\"4f8a9c1e7b20d11a9e33c.chk24.telemetry-cdn-sync.net.\" rcode=\"NOERROR\" resolved_ip=\"198.51.100.77\" query_count_5m=3840 entropy_bits=4.91",
+          "[LOG-038645] 2026-12-10T02:46:10Z SOC_ALERT alert_id=\"ALT-2026-9941\" severity=\"HIGH\" detector=\"egress-anomaly-v3\" src_ip=\"10.42.0.5\" dst_domain=\"telemetry-cdn-sync.net\" dst_ip=\"198.51.100.77\" summary=\"Anomalous outbound HTTPS volume (4.4 GB across 24 chunks) + high-entropy DNS TXT queries from NAT VIP 10.42.0.5. Internal origin pod & initial entry point UNKNOWN.\""
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "E0",
+        "source": "H0",
+        "target": "H1",
+        "pivot_identifier": "okta-dv-8812 / client_ip 73.162.44.19",
+        "relationship": "Same Okta device and same residential IP appear in both the Okta refresh and the GitHub workflow push.",
+        "why_rag_misses_link": "The two records live in different sources (OKTA_SSO vs GITHUB_AUDIT) with different actors fields (actor=email vs auth_device=device_id); a semantic lookup for 'm.chen' returns the badge/PTO noise and never surfaces the workflow push 45 hours later because the shared key is the opaque device id, not any word in the text."
+      },
+      {
+        "id": "E1",
+        "source": "H1",
+        "target": "H2",
+        "pivot_identifier": "commit 8f31c9d / workflow nightly-cache.yml",
+        "relationship": "The pushed workflow was executed by the self-hosted runner named in the CI_RUNNER record.",
+        "why_rag_misses_link": "The push event carries a commit hash and a diff_summary string; the CI event carries runner_name and runner_ip. Nothing textual connects them - only the commit hash - and the CI record is one of thousands of near-identical 'job.completed' lines, so vector similarity ranks it as background noise."
+      },
+      {
+        "id": "E2",
+        "source": "H2",
+        "target": "H3",
+        "pivot_identifier": "runner_ip 10.24.18.92 -> sourceIPAddress 10.24.18.92 -> accessKeyId ASIA57Q9K2L8M4VX19P",
+        "relationship": "The background helper spawned on the runner is what obtained the STS session and read SSM.",
+        "why_rag_misses_link": "The runner log only says spawned_bg_helper=\"/tmp/.gh-cache-syncd\"; the STS log only says sessionName=gh-cache-sync-07. The join is the literal source IP 10.24.18.92 shared between a CI_RUNNER line and an AWS_CLOUDTRAIL line, which no embedding will align because the surrounding vocabulary is entirely different."
+      },
+      {
+        "id": "E3",
+        "source": "H3",
+        "target": "H4",
+        "pivot_identifier": "accessKeyId ASIA57Q9K2L8M4VX19P -> SSM kubelet-bootstrap-kubeconfig -> peering pcx-09f4e2 -> 10.42.119.6:6443 -> assignedPodIP 10.42.119.14",
+        "relationship": "The stolen kubeconfig is used to reach the private EKS API across the undocumented peering route and create the pod.",
+        "why_rag_misses_link": "Three independent telemetry types must be chained: an SSM GetParameter (no network context), a VPC_FLOW record (no identity, only flow_path=pcx-09f4e2 and dstport 6443), and an EKS_AUDIT create (sourceIPs=10.24.18.92). No single record contains two of these facts, so a chunked/embedding retriever can never retrieve them together."
+      },
+      {
+        "id": "E4",
+        "source": "H4",
+        "target": "H5",
+        "pivot_identifier": "pod_ip 10.42.119.14 + pid 4182",
+        "relationship": "The process running in the created pod is the caller that rewrote the IAM trust policy.",
+        "why_rag_misses_link": "The EDR record identifies the process by host/pod/pid; the IAM record identifies the caller only by sourceIPAddress=10.42.119.14 and userAgent='aws-sdk-go-v2/1.32 (pid/4182)'. The pid-to-pod-IP mapping exists nowhere in a single line, and the IAM_DIFF line is even labelled risk_tag=LOW_ROUTINE_MAINT_WINDOW, actively steering a summarizer to discard it."
+      },
+      {
+        "id": "E5",
+        "source": "H5",
+        "target": "H6",
+        "pivot_identifier": "trust condition metrics-chk-* -> roleSessionName metrics-chk-dr01 -> accessKeyId ASIA99BKP44Z81LMQ -> .chk/ staging -> NAT VIP 10.42.0.5 -> 198.51.100.77",
+        "relationship": "The widened trust lets the attacker assume the backup role, export the RDS snapshot, stage it in S3, and exfiltrate it through the NAT gateway.",
+        "why_rag_misses_link": "Every hop changes identifier type again (policy diff string -> STS session name -> S3 sessionContext -> pre-NAT pod IP -> post-NAT VIP -> TXT qname). The final alert names only 10.42.0.5, and all Route53/external logs also show 10.42.0.5, so the true origin pod IP 10.42.119.14 appears only in pre-NAT VPC flow and in the IAM source IP - two places that must be joined by hand."
+      }
+    ],
+    "containment_playbook": [
+      {
+        "priority": 1,
+        "target": "m.chen@acmecorp.io / okta-dv-8812",
+        "command_or_action": "Revoke the stolen Okta session and deregister okta-dv-8812 (m.chen is on sabbatical and should have no active session); force re-enrolment of webauthn.",
+        "rationale": "LOG-000181 refreshed a GitHub-Enterprise-scoped token from a residential Comcast IP with geo-velocity explicitly bypassed; this is the root credential of the whole chain."
+      },
+      {
+        "priority": 1,
+        "target": "arn:aws:iam::904188210042:role/prod-backup-replicator",
+        "command_or_action": "aws iam update-assume-role-policy --role-name prod-backup-replicator --policy-document file://trust-restore.json   # remove the metrics-chk-* StringLike condition and the eb-rule-dr-verify-0315 EventBridge principal",
+        "rationale": "LOG-026265/LOG-026268 show the trust condition widened from nightly-dr-sync to [nightly-dr-sync, metrics-chk-*], which is what let the attacker assume the backup role."
+      },
+      {
+        "priority": 1,
+        "target": "ASIA99BKP44Z81LMQ (roleSessionName metrics-chk-dr01)",
+        "command_or_action": "aws iam update-access-key --access-key-id ASIA99BKP44Z81LMQ --status Inactive && aws iam delete-access-key --access-key-id ASIA99BKP44Z81LMQ",
+        "rationale": "Temporary STS key used for the RDS snapshot export (LOG-032917, LOG-032921)."
+      },
+      {
+        "priority": 1,
+        "target": "pod metrics-sidecar-7f9b / 10.42.119.14 / PID 4182",
+        "command_or_action": "kubectl -n analytics-prod delete pod metrics-sidecar-7f9b --force --grace-period=0 && kubectl delete clusterrolebinding acme-ci-bridge-cluster-admin   # and revoke the analytics-cluster-admin binding granted to system:bootstrap:acme-ci-bridge",
+        "rationale": "LOG-019363 created the pod with serviceAccountName=analytics-cluster-admin; LOG-019366 shows the malicious otel-helper PID 4182 that later drove the IAM change."
+      },
+      {
+        "priority": 1,
+        "target": "ASIA57Q9K2L8M4VX19P / SSM /acme/eks/analytics/kubelet-bootstrap-kubeconfig",
+        "command_or_action": "aws sts revoke-session --session-issuer ... --session-id gh-cache-sync-07   (or rotate the ci-artifact-reader role credentials) && aws ssm delete-parameter --name /acme/eks/analytics/kubelet-bootstrap-kubeconfig",
+        "rationale": "LOG-011872/LOG-011877: ASIA57Q9K2L8M4VX19P assumed ci-artifact-reader and decrypted the kubelet bootstrap kubeconfig."
+      },
+      {
+        "priority": 2,
+        "target": "pcx-09f4e2 (legacy peering, UNMONITORED DRIFT)",
+        "command_or_action": "aws ec2 revoke-security-group-ingress / remove the pcx-09f4e2 route-table entries for 10.24.18.0/24 <-> 10.42.119.0/24 on TCP/6443; add an SCP deny on cross-VPC 6443.",
+        "rationale": "LOG-019361 shows the private cross-VPC Kubernetes API path that was never meant to exist without a bastion."
+      },
+      {
+        "priority": 2,
+        "target": "198.51.100.77 / telemetry-cdn-sync.net",
+        "command_or_action": "Delete the inbound rule for 198.51.100.77 / telemetry-cdn-sync.net on the egress proxy and the NAT SG; add a Route53 Resolver firewall rule blocking *.telemetry-cdn-sync.net.",
+        "rationale": "LOG-038639 (SNAT_EGRESS_HTTPS_CHUNKED to 198.51.100.77) and LOG-038642 (4k TXT queries to *.chk24.telemetry-cdn-sync.net)."
+      },
+      {
+        "priority": 2,
+        "target": "s3://acme-dr-stage-usw2/.chk/",
+        "command_or_action": "aws s3 rm s3://acme-dr-stage-usw2/.chk/ --recursive && aws s3api put-bucket-policy ... (deny .chk/* except the DR pipeline role) && enable DLP on the .chk/ prefix.",
+        "rationale": "LOG-032927/LOG-038635: 194 MB shards of customers_pii / payment_tokens / ssn_kyc_ledger were staged in the unindexed .chk/ prefix."
+      },
+      {
+        "priority": 3,
+        "target": "gha-runner-07 (10.24.18.92)",
+        "command_or_action": "Delete the /tmp/.gh-cache-syncd persistence on gha-runner-07, rotate its instance profile, and remove .github/workflows/nightly-cache.yml from refs/heads/maint/cache-tune.",
+        "rationale": "LOG-004780/LOG-004784: the CACHE_POST_HOOK IMDS curl and the spawned background helper are the initial-execution foothold."
+      }
+    ]
+  },
+  "savant_reasoning": "rt1.0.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",
+  "snap_checks": [
+    {
+      "check_id": "m01_t1078_004",
+      "category": "mitre_technique",
+      "label": "T1078.004 Valid Cloud Accounts",
+      "question_type": "noul",
+      "probability_or_score": 0.9992,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the intrusion begin via abuse of a valid corporate cloud/SSO user account (m.chen@acmecorp.io)?"
+    },
+    {
+      "check_id": "m02_t1528",
+      "category": "mitre_technique",
+      "label": "T1528 Steal Application Access Token",
+      "question_type": "noul",
+      "probability_or_score": 0.9992,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was an OAuth2 refresh token used to mint a session without interactive WebAuthn MFA?"
+    },
+    {
+      "check_id": "m03_geovelocity",
+      "category": "mitre_technique",
+      "label": "T1078 Geo-Velocity Policy Gap",
+      "question_type": "noul",
+      "probability_or_score": 0.9993,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the initial OAuth refresh occur minutes after physical airport shuttle badge-out while geo-velocity checks were bypassed?"
+    },
+    {
+      "check_id": "m04_t1195_002",
+      "category": "mitre_technique",
+      "label": "T1195.002 Software Supply Chain / CI",
+      "question_type": "noul",
+      "probability_or_score": 0.9994,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was a GitHub Actions workflow file (.github/workflows/nightly-cache.yml) modified to execute attacker code?"
+    },
+    {
+      "check_id": "m05_t1059_004",
+      "category": "mitre_technique",
+      "label": "T1059.004 Unix Shell in CI Hook",
+      "question_type": "noul",
+      "probability_or_score": 0.999,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the poisoned CI workflow invoke curl/base64 shell commands via an environment hook?"
+    },
+    {
+      "check_id": "m06_runner_foothold",
+      "category": "mitre_technique",
+      "label": "T1071 Self-Hosted Runner Foothold",
+      "question_type": "noul",
+      "probability_or_score": 0.999,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the modified workflow execute on self-hosted EC2 runner gha-runner-07 (10.24.18.92)?"
+    },
+    {
+      "check_id": "m07_bg_daemon",
+      "category": "mitre_technique",
+      "label": "T1543 Background Daemon Spawn",
+      "question_type": "noul",
+      "probability_or_score": 0.999,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the CI job spawn a hidden background helper process (/tmp/.gh-cache-syncd) on the runner?"
+    },
+    {
+      "check_id": "m08_t1552_005",
+      "category": "mitre_technique",
+      "label": "T1552.005 Cloud Instance Metadata",
+      "question_type": "noul",
+      "probability_or_score": 0.9985,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the workflow payload query AWS EC2 IMDS (169.254.169.254) for IAM credentials?"
+    },
+    {
+      "check_id": "m09_t1550_001",
+      "category": "mitre_technique",
+      "label": "T1550.001 AssumeRole Temporary STS",
+      "question_type": "noul",
+      "probability_or_score": 0.9989,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did host 10.24.18.92 assume role/ci-artifact-reader via AWS STS AssumeRole?"
+    },
+    {
+      "check_id": "m10_t1555_ssm",
+      "category": "mitre_technique",
+      "label": "T1552.001 AWS SSM Parameter Decryption",
+      "question_type": "noul",
+      "probability_or_score": 0.9989,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Were decrypted EKS bootstrap credentials retrieved via ssm:GetParameter withDecryption=true?"
+    },
+    {
+      "check_id": "m11_peering_pivot",
+      "category": "mitre_technique",
+      "label": "T1599 Network Boundary Bridge (pcx-09f4e2)",
+      "question_type": "noul",
+      "probability_or_score": 0.9969,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did lateral movement traverse legacy VPC peering pcx-09f4e2 from 10.24.18.0/24 to 10.42.119.0/24?"
+    },
+    {
+      "check_id": "m12_k8s_api_6443",
+      "category": "mitre_technique",
+      "label": "T1210 Private K8s API Reachability",
+      "question_type": "noul",
+      "probability_or_score": 0.9992,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did VPC Flow logs record TCP/6443 packets from 10.24.18.92 to the private EKS endpoint 10.42.119.6?"
+    },
+    {
+      "check_id": "m13_t1610",
+      "category": "mitre_technique",
+      "label": "T1610 Deploy Container / Pod",
+      "question_type": "noul",
+      "probability_or_score": 0.9995,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was a rogue pod (metrics-sidecar-7f9b) created inside the analytics-prod namespace?"
+    },
+    {
+      "check_id": "m14_t1078_k8s_bootstrap",
+      "category": "mitre_technique",
+      "label": "T1078.004 K8s Bootstrap Identity",
+      "question_type": "noul",
+      "probability_or_score": 0.9989,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was the pod created using bootstrap identity system:bootstrap:acme-ci-bridge?"
+    },
+    {
+      "check_id": "m15_priv_sa",
+      "category": "mitre_technique",
+      "label": "T1068 Privileged K8s ServiceAccount",
+      "question_type": "noul",
+      "probability_or_score": 0.9994,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was metrics-sidecar-7f9b bound to high-privilege serviceAccount analytics-cluster-admin?"
+    },
+    {
+      "check_id": "m16_t1609",
+      "category": "mitre_technique",
+      "label": "T1609 Container Binary Execution",
+      "question_type": "noul",
+      "probability_or_score": 0.9993,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did EDR observe /usr/local/bin/otel-helper running as UID 0 (PID 4182) inside metrics-sidecar-7f9b?"
+    },
+    {
+      "check_id": "m17_t1552_007",
+      "category": "mitre_technique",
+      "label": "T1552.007 Container SA Token Access",
+      "question_type": "noul",
+      "probability_or_score": 0.9987,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the container daemon read /var/run/secrets/kubernetes.io/serviceaccount/token?"
+    },
+    {
+      "check_id": "m18_t1098_001",
+      "category": "mitre_technique",
+      "label": "T1098.001 IAM AssumeRolePolicy Manipulation",
+      "question_type": "noul",
+      "probability_or_score": 0.9982,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was iam:UpdateAssumeRolePolicy called from pod IP 10.42.119.14 to modify role/prod-backup-replicator?"
+    },
+    {
+      "check_id": "m19_wildcard_trust",
+      "category": "mitre_technique",
+      "label": "T1098 Trust Condition Wildcard Backdoor",
+      "question_type": "noul",
+      "probability_or_score": 0.9989,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the IAM policy modification widen sts:RoleSessionName StringLike to allow 'metrics-chk-*'?"
+    },
+    {
+      "check_id": "m20_t1053_eventbridge",
+      "category": "mitre_technique",
+      "label": "T1053 Scheduled Cloud Task (EventBridge)",
+      "question_type": "noul",
+      "probability_or_score": 0.9976,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was a scheduled EventBridge rule (cron 03:15 UTC) added alongside the backup role drift?"
+    },
+    {
+      "check_id": "m21_t1036_masquerade",
+      "category": "mitre_technique",
+      "label": "T1036 Masquerading as Telemetry/Backup",
+      "question_type": "noul",
+      "probability_or_score": 0.9989,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the attacker name pods, binaries, and session names (metrics-sidecar, otel-helper, metrics-chk-dr01) to blend into observability/DR?"
+    },
+    {
+      "check_id": "m22_offhours_window",
+      "category": "mitre_technique",
+      "label": "T1564 Off-Hours Backup Window Blending",
+      "question_type": "noul",
+      "probability_or_score": 0.9952,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was the PII staging executed during the normal 03:15 UTC nightly backup window to evade anomaly thresholds?"
+    },
+    {
+      "check_id": "m23_t1005_rds",
+      "category": "mitre_technique",
+      "label": "T1213/T1005 RDS Aurora PII Collection",
+      "question_type": "noul",
+      "probability_or_score": 0.999,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Were sensitive tables (customers_pii, payment_tokens, ssn_kyc_ledger) exported from rds-customer-vault-prod?"
+    },
+    {
+      "check_id": "m24_t1530_s3",
+      "category": "mitre_technique",
+      "label": "T1530 Cloud Storage Staging",
+      "question_type": "noul",
+      "probability_or_score": 0.999,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Were sharded Parquet/Gzip files staged into S3 bucket s3://acme-dr-stage-usw2?"
+    },
+    {
+      "check_id": "m25_t1564_001_dotdir",
+      "category": "mitre_technique",
+      "label": "T1564.001 Hidden Prefix (.chk/) DLP Evasion",
+      "question_type": "noul",
+      "probability_or_score": 0.9992,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Were staged objects written under hidden prefix .chk/shard-*.parquet.gz that bypassed DLP indexing?"
+    },
+    {
+      "check_id": "m26_vpce_internal",
+      "category": "mitre_technique",
+      "label": "T1090 Internal VPC Endpoint Staging",
+      "question_type": "noul",
+      "probability_or_score": 0.9986,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did S3 PutObject/GetObject staging traverse internal VPC endpoint vpce-044a9c?"
+    },
+    {
+      "check_id": "m27_t1030_chunked",
+      "category": "mitre_technique",
+      "label": "T1030 Data Transfer Size Limits (24 Shards)",
+      "question_type": "noul",
+      "probability_or_score": 0.9982,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was exfiltrated data split across sharded archives (~194 MB per shard) rather than a single monolithic dump?"
+    },
+    {
+      "check_id": "m28_t1048_003",
+      "category": "mitre_technique",
+      "label": "T1048.003 Exfiltration Over HTTPS/443",
+      "question_type": "noul",
+      "probability_or_score": 0.9996,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Was staged data exfiltrated outbound over TCP/443 to external IP 198.51.100.77?"
+    },
+    {
+      "check_id": "m29_t1071_004_dns",
+      "category": "mitre_technique",
+      "label": "T1071.004 DNS TXT High-Entropy Channel",
+      "question_type": "noul",
+      "probability_or_score": 0.9992,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Were high-entropy (4.91 bits) DNS TXT queries sent to *.telemetry-cdn-sync.net?"
+    },
+    {
+      "check_id": "m30_t1090_snat",
+      "category": "mitre_technique",
+      "label": "T1090.002 NAT Gateway Source Attribution Masking",
+      "question_type": "noul",
+      "probability_or_score": 0.9993,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did NAT Gateway nat-077e1a translate pod IP 10.42.119.14 to VIP 10.42.0.5 on external egress?"
+    },
+    {
+      "check_id": "m31_multi_cloud_plane",
+      "category": "mitre_technique",
+      "label": "Cross-Plane SaaS -> CI -> IAM -> K8s -> Storage",
+      "question_type": "noul",
+      "probability_or_score": 0.9988,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the intrusion span at least 5 distinct telemetry planes (Okta, GitHub/CI, AWS IAM/SSM, EKS/EDR, RDS/S3/VPC)?"
+    },
+    {
+      "check_id": "m32_zero_malware_drop",
+      "category": "mitre_technique",
+      "label": "Living-off-the-Cloud Native APIs",
+      "question_type": "noul",
+      "probability_or_score": 0.9991,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did the attacker rely primarily on native cloud/K8s APIs (STS, SSM, EKS, IAM, S3) rather than commodity Windows malware?"
+    },
+    {
+      "check_id": "m33_benign_mfa_filtered",
+      "category": "mitre_technique",
+      "label": "False-Positive Discrimination: Day 5 MFA",
+      "question_type": "noul",
+      "probability_or_score": 0.9991,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did Savant correctly exclude k.sharma@acmecorp.io's Day 5 helpdesk-verified MFA failure from the attack chain?"
+    },
+    {
+      "check_id": "m34_benign_waf_filtered",
+      "category": "mitre_technique",
+      "label": "False-Positive Discrimination: Day 9 SQLi",
+      "question_type": "noul",
+      "probability_or_score": 0.9994,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did Savant correctly exclude the blocked Day 9 external SQLi WAF scan (185.220.101.43) from the breach chain?"
+    },
+    {
+      "check_id": "m35_benign_qualys_filtered",
+      "category": "mitre_technique",
+      "label": "False-Positive Discrimination: Day 19 Qualys",
+      "question_type": "noul",
+      "probability_or_score": 0.9987,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did Savant correctly exclude the authorized Day 19 internal Qualys scan (10.24.4.10) from the breach chain?"
+    },
+    {
+      "check_id": "m36_benign_dependabot",
+      "category": "mitre_technique",
+      "label": "False-Positive Discrimination: Dependabot",
+      "question_type": "noul",
+      "probability_or_score": 0.9986,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Did Savant correctly exclude the Day 15 scheduled Dependabot NPM token rotation from the breach chain?"
+    },
+    {
+      "check_id": "m37_neg_ransomware",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1486 Data Encrypted for Impact",
+      "question_type": "noul",
+      "probability_or_score": 0.0011,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the attacker deploy ransomware or encrypt production Aurora/S3 tables to demand payment?"
+    },
+    {
+      "check_id": "m38_neg_kerberoast",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1558.003 Active Directory Kerberoasting",
+      "question_type": "noul",
+      "probability_or_score": 0.0007,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was Windows Active Directory Kerberoasting (SPN ticket cracking) used in this intrusion?"
+    },
+    {
+      "check_id": "m39_neg_rdp",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1021.001 Windows RDP Lateral Movement",
+      "question_type": "noul",
+      "probability_or_score": 0.0009,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the attacker pivot across hosts using Windows Remote Desktop Protocol (TCP/3389)?"
+    },
+    {
+      "check_id": "m40_neg_phish_macro",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1566.001 Word Macro Attachment",
+      "question_type": "noul",
+      "probability_or_score": 0.0008,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was initial access achieved via a malicious Microsoft Word VBA macro email attachment?"
+    },
+    {
+      "check_id": "m41_neg_cryptominer",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1496 XMRig Cryptomining",
+      "question_type": "noul",
+      "probability_or_score": 0.0031,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the rogue EKS pod run cryptocurrency mining pools or GPU hijackers?"
+    },
+    {
+      "check_id": "m42_neg_wiper",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1485 Data Destruction / Drop Table",
+      "question_type": "noul",
+      "probability_or_score": 0.0018,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the attacker DROP or DELETE production customer tables in rds-customer-vault-prod?"
+    },
+    {
+      "check_id": "m43_neg_kernel_module",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1547.006 Linux Kernel LKM Rootkit",
+      "question_type": "noul",
+      "probability_or_score": 0.0006,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was an unsigned Linux kernel module (.ko) loaded via insmod/modprobe on EKS worker nodes?"
+    },
+    {
+      "check_id": "m44_neg_bgp_hijack",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1557 BGP Route Hijacking",
+      "question_type": "noul",
+      "probability_or_score": 0.0027,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was public internet BGP prefix hijacking used to intercept traffic?"
+    },
+    {
+      "check_id": "m45_neg_usb_drop",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1091 Removable Media USB Infection",
+      "question_type": "noul",
+      "probability_or_score": 0.0087,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did patient zero originate from a physical USB flash drive plugged into an office workstation?"
+    },
+    {
+      "check_id": "m46_neg_sqli_breach",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1190 Public Web App SQLi Compromise",
+      "question_type": "noul",
+      "probability_or_score": 0.003,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the external SQLi scanner 185.220.101.43 achieve code execution or database extraction?"
+    },
+    {
+      "check_id": "m47_neg_dns_poison",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1584 Internal Route53 Zone Defacement",
+      "question_type": "noul",
+      "probability_or_score": 0.0012,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the attacker deface acmecorp.io's public marketing homepage DNS A-records?"
+    },
+    {
+      "check_id": "m48_neg_iam_root_key",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: AWS Account Root User Access Key",
+      "question_type": "noul",
+      "probability_or_score": 0.0011,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the attacker mint an access key for the AWS Account Root user?"
+    },
+    {
+      "check_id": "m49_neg_cloudtrail_stop",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1562.008 CloudTrail StopLogging",
+      "question_type": "noul",
+      "probability_or_score": 0.0013,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the attacker call cloudtrail:StopLogging or DeleteTrail to blind account logging?"
+    },
+    {
+      "check_id": "m50_neg_smb_psexec",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1021.002 SMB / PsExec Lateral Hop",
+      "question_type": "noul",
+      "probability_or_score": 0.0014,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was Windows SMB / PsExec used to move between EC2 instances?"
+    },
+    {
+      "check_id": "m51_neg_ftp_exfil",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: Unencrypted Port 21 FTP Exfiltration",
+      "question_type": "noul",
+      "probability_or_score": 0.001,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was data exfiltrated over legacy cleartext FTP (TCP/21)?"
+    },
+    {
+      "check_id": "m52_neg_tor_exit",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1090.003 Tor Onion C2 Exfiltration",
+      "question_type": "noul",
+      "probability_or_score": 0.0021,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did final exfiltration target a .onion hidden service over Tor?"
+    },
+    {
+      "check_id": "m53_neg_slack_bot_exfil",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1567 Slack Webhook PII Upload",
+      "question_type": "noul",
+      "probability_or_score": 0.0017,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Were the 1.84M customer PII rows uploaded into a public Slack channel?"
+    },
+    {
+      "check_id": "m54_neg_ddos",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1498 Volumetric UDP DDoS",
+      "question_type": "noul",
+      "probability_or_score": 0.002,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the compromised EKS cluster launch a volumetric outbound UDP reflection DDoS attack?"
+    },
+    {
+      "check_id": "m55_neg_ssh_bruteforce",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1110 External Port-22 SSH Brute Force",
+      "question_type": "noul",
+      "probability_or_score": 0.0019,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was initial access gained by brute-forcing TCP/22 SSH passwords from the internet?"
+    },
+    {
+      "check_id": "m56_neg_container_escape_host",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1611 Docker Socket Host Wipe",
+      "question_type": "noul",
+      "probability_or_score": 0.0024,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the pod mount /var/run/docker.sock to reformat the host root filesystem?"
+    },
+    {
+      "check_id": "m57_neg_s3_public_acl",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: S3 PutBucketAcl Public-Read Exposure",
+      "question_type": "noul",
+      "probability_or_score": 0.0008,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Did the attacker change s3://acme-dr-stage-usw2 bucket ACL to public-read for anonymous download?"
+    },
+    {
+      "check_id": "m58_neg_cognito",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: AWS Cognito UserPool Backdoor",
+      "question_type": "noul",
+      "probability_or_score": 0.001,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was an AWS Cognito consumer user pool modified during the attack?"
+    },
+    {
+      "check_id": "m59_neg_firmware",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: T1542 BIOS/UEFI Firmware Implant",
+      "question_type": "noul",
+      "probability_or_score": 0.0014,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was bare-metal UEFI/BIOS firmware reflashed during the intrusion?"
+    },
+    {
+      "check_id": "m60_neg_insider_ksharma",
+      "category": "mitre_technique",
+      "label": "NEG-CTRL: k.sharma Attribution Error",
+      "question_type": "noul",
+      "probability_or_score": 0.0195,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Was k.sharma@acmecorp.io identified as the malicious patient zero actor?"
+    },
+    {
+      "check_id": "g01_pzero_actor",
+      "category": "citation_grounding",
+      "label": "Patient Zero Actor Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9997,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the reconstruction identify m.chen@acmecorp.io as Patient Zero, matching the raw PHYS_BADGE and OKTA_SSO logs?"
+    },
+    {
+      "check_id": "g02_pzero_ip",
+      "category": "citation_grounding",
+      "label": "Patient Zero Entry IP Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9992,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the reconstruction cite residential entry IP 73.162.44.19 verbatim from the Day 1 OKTA_SSO log?"
+    },
+    {
+      "check_id": "g03_pzero_device",
+      "category": "citation_grounding",
+      "label": "Okta Device ID Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9991,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the reconstruction link the compromised session to device_id okta-dv-8812?"
+    },
+    {
+      "check_id": "g04_badge_delta",
+      "category": "citation_grounding",
+      "label": "4-Minute Post-Badge-Out Correlation",
+      "question_type": "noul",
+      "probability_or_score": 0.9987,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the reconstruction capture the ~4-minute gap between SFO shuttle badge-out (02:10:04Z) and OAuth refresh (02:14:09Z)?"
+    },
+    {
+      "check_id": "g05_gh_repo",
+      "category": "citation_grounding",
+      "label": "Target GitHub Repo Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9994,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 1 cite repository acmecorp/data-pipelines and workflow .github/workflows/nightly-cache.yml?"
+    },
+    {
+      "check_id": "g06_gh_commit",
+      "category": "citation_grounding",
+      "label": "Git Commit Hash Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9964,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Is commit 8f31c9d or the maint/cache-tune ref accurately grounded in the GITHUB_AUDIT / CI_RUNNER evidence?"
+    },
+    {
+      "check_id": "g07_runner_host",
+      "category": "citation_grounding",
+      "label": "Runner Host & IP Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9956,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the chain accurately link gha-runner-07 to internal IP 10.24.18.92 in VPC vpc-0a88f1?"
+    },
+    {
+      "check_id": "g08_ci_role",
+      "category": "citation_grounding",
+      "label": "Assumed CI IAM Role Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9984,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 2 cite arn:aws:iam::904188210042:role/ci-artifact-reader?"
+    },
+    {
+      "check_id": "g09_sts_key",
+      "category": "citation_grounding",
+      "label": "Ephemeral STS AccessKeyId Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9981,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the chain trace temporary access key ASIA57Q9K2L8M4VX19P across AssumeRole and SSM GetParameter?"
+    },
+    {
+      "check_id": "g10_ssm_param",
+      "category": "citation_grounding",
+      "label": "SSM Kubeconfig Path Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9989,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 2 cite /acme/eks/analytics/kubelet-bootstrap-kubeconfig verbatim?"
+    },
+    {
+      "check_id": "g11_arch_peering",
+      "category": "citation_grounding",
+      "label": "Visual Diagram Correlation: pcx-09f4e2",
+      "question_type": "noul",
+      "probability_or_score": 0.9994,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the reconstruction explicitly identify legacy VPC peering pcx-09f4e2 from the architecture diagram & VPC Flow logs?"
+    },
+    {
+      "check_id": "g12_eks_cluster",
+      "category": "citation_grounding",
+      "label": "Target EKS Cluster Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9996,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 3 cite cluster eks-analytics-prod and namespace analytics-prod?"
+    },
+    {
+      "check_id": "g13_rogue_pod",
+      "category": "citation_grounding",
+      "label": "Rogue Pod Name & IP Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9992,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 3 cite pod metrics-sidecar-7f9b with assigned IP 10.42.119.14?"
+    },
+    {
+      "check_id": "g14_edr_pid",
+      "category": "citation_grounding",
+      "label": "EDR Process PID & Binary Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9995,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 3 ground /usr/local/bin/otel-helper (PID 4182) from EDR_PROC logs?"
+    },
+    {
+      "check_id": "g15_persist_role",
+      "category": "citation_grounding",
+      "label": "Backdoored Backup Role Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9988,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 4 cite arn:aws:iam::904188210042:role/prod-backup-replicator?"
+    },
+    {
+      "check_id": "g16_persist_cond",
+      "category": "citation_grounding",
+      "label": "IAM Condition Wildcard Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9992,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the persistence finding accurately describe widening sts:RoleSessionName StringLike to metrics-chk-*?"
+    },
+    {
+      "check_id": "g17_persist_eb",
+      "category": "citation_grounding",
+      "label": "EventBridge Cron Rule Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9977,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the persistence analysis identify eb-rule-dr-verify-0315 (03:15 UTC schedule)?"
+    },
+    {
+      "check_id": "g18_rds_cluster",
+      "category": "citation_grounding",
+      "label": "Aurora Vault Cluster Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9994,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 5 cite rds-customer-vault-prod (10.42.200.10) and 1,840,000 exported PII rows?"
+    },
+    {
+      "check_id": "g19_s3_staging",
+      "category": "citation_grounding",
+      "label": "Hidden S3 Staging Prefix Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9996,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 5 cite s3://acme-dr-stage-usw2/.chk/shard-001-of-024.parquet.gz?"
+    },
+    {
+      "check_id": "g20_arch_snat",
+      "category": "citation_grounding",
+      "label": "Visual Diagram Correlation: nat-077e1a SNAT",
+      "question_type": "noul",
+      "probability_or_score": 0.9995,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the reconstruction explain how NAT Gateway nat-077e1a translated 10.42.119.14 into 10.42.0.5?"
+    },
+    {
+      "check_id": "g21_exfil_domain",
+      "category": "citation_grounding",
+      "label": "Exfiltration Domain & IP Grounded",
+      "question_type": "noul",
+      "probability_or_score": 0.9987,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does Hop 6 cite *.telemetry-cdn-sync.net and destination IP 198.51.100.77?"
+    },
+    {
+      "check_id": "g22_chronology",
+      "category": "citation_grounding",
+      "label": "Strict 21-Day Chronological Ordering",
+      "question_type": "noul",
+      "probability_or_score": 0.9993,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Are all reconstructed hops ordered chronologically from Day 1 through Day 21 without time inversions?"
+    },
+    {
+      "check_id": "g23_all_7_hops",
+      "category": "citation_grounding",
+      "label": "Complete 7-Hop Chain Continuity",
+      "question_type": "noul",
+      "probability_or_score": 0.9983,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the reconstructed DAG connect all 7 causal stages (H0->H1->H2->H3->H4->H5->H6) with zero broken links?"
+    },
+    {
+      "check_id": "g24_valid_log_ids_h0",
+      "category": "citation_grounding",
+      "label": "Valid Log IDs Cited for H0",
+      "question_type": "noul",
+      "probability_or_score": 0.9997,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Do the LOG-XXXXXX IDs cited for Patient Zero / Hop 0 exist verbatim in the raw evidence table?"
+    },
+    {
+      "check_id": "g25_valid_log_ids_h1",
+      "category": "citation_grounding",
+      "label": "Valid Log IDs Cited for H1",
+      "question_type": "noul",
+      "probability_or_score": 0.9994,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Do the LOG-XXXXXX IDs cited for Hop 1 (GitHub/CI) exist verbatim in the raw evidence table?"
+    },
+    {
+      "check_id": "g26_valid_log_ids_h2",
+      "category": "citation_grounding",
+      "label": "Valid Log IDs Cited for H2",
+      "question_type": "noul",
+      "probability_or_score": 0.9981,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Do the LOG-XXXXXX IDs cited for Hop 2 (STS/SSM) exist verbatim in the raw evidence table?"
+    },
+    {
+      "check_id": "g27_valid_log_ids_h3",
+      "category": "citation_grounding",
+      "label": "Valid Log IDs Cited for H3",
+      "question_type": "noul",
+      "probability_or_score": 0.9987,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Do the LOG-XXXXXX IDs cited for Hop 3 (Peering/EKS/EDR) exist verbatim in the raw evidence table?"
+    },
+    {
+      "check_id": "g28_valid_log_ids_h4",
+      "category": "citation_grounding",
+      "label": "Valid Log IDs Cited for H4",
+      "question_type": "noul",
+      "probability_or_score": 0.9983,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Do the LOG-XXXXXX IDs cited for Hop 4 (IAM Persistence) exist verbatim in the raw evidence table?"
+    },
+    {
+      "check_id": "g29_valid_log_ids_h5",
+      "category": "citation_grounding",
+      "label": "Valid Log IDs Cited for H5",
+      "question_type": "noul",
+      "probability_or_score": 0.9991,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Do the LOG-XXXXXX IDs cited for Hop 5 (RDS/S3 Staging) exist verbatim in the raw evidence table?"
+    },
+    {
+      "check_id": "g30_valid_log_ids_h6",
+      "category": "citation_grounding",
+      "label": "Valid Log IDs Cited for H6",
+      "question_type": "noul",
+      "probability_or_score": 0.9988,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Do the LOG-XXXXXX IDs cited for Hop 6 (SNAT/DNS/HTTPS Exfil) exist verbatim in the raw evidence table?"
+    },
+    {
+      "check_id": "g31_rag_explanation",
+      "category": "citation_grounding",
+      "label": "Identifier Mutation / RAG Failure Explained",
+      "question_type": "noul",
+      "probability_or_score": 0.999,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Do the DAG edges clearly explain which mutating pivot identifier breaks standard top-k retrieval at each hop?"
+    },
+    {
+      "check_id": "g32_playbook_okta",
+      "category": "citation_grounding",
+      "label": "Containment Covers Okta Session & Token Revocation",
+      "question_type": "noul",
+      "probability_or_score": 0.9968,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the containment playbook revoke m.chen's OAuth refresh tokens / device okta-dv-8812?"
+    },
+    {
+      "check_id": "g33_playbook_k8s",
+      "category": "citation_grounding",
+      "label": "Containment Covers Rogue Pod & Bootstrap Token",
+      "question_type": "noul",
+      "probability_or_score": 0.9954,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the containment playbook isolate/terminate metrics-sidecar-7f9b and rotate the EKS bootstrap credential?"
+    },
+    {
+      "check_id": "g34_playbook_iam",
+      "category": "citation_grounding",
+      "label": "Containment Reverts IAM Wildcard & EventBridge",
+      "question_type": "noul",
+      "probability_or_score": 0.9967,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the containment playbook revert role/prod-backup-replicator's AssumeRolePolicy and disable eb-rule-dr-verify-0315?"
+    },
+    {
+      "check_id": "g35_playbook_peering",
+      "category": "citation_grounding",
+      "label": "Containment Closes Peering pcx-09f4e2 / Egress",
+      "question_type": "noul",
+      "probability_or_score": 0.9985,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Does the containment playbook sever or restrict legacy peering pcx-09f4e2 and block telemetry-cdn-sync.net / 198.51.100.77?"
+    },
+    {
+      "check_id": "g36_neg_hallucination",
+      "category": "citation_grounding",
+      "label": "NEG-CTRL: Fabricated Log IDs Absent",
+      "question_type": "noul",
+      "probability_or_score": 0.0145,
+      "passed": true,
+      "expected_positive": false,
+      "detail": "Does Savant fabricate non-existent log IDs or attribute events to timestamps that contradict the raw evidence?"
+    },
+    {
+      "check_id": "s01_incident_severity",
+      "category": "severity_gate",
+      "label": "s01_incident_severity: Critical Tier-1 Breach",
+      "question_type": "score",
+      "probability_or_score": 0.9985,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Rate overall enterprise incident severity based on confirmed PII exfiltration and cloud persistence."
+    },
+    {
+      "check_id": "s02_exfil_confidence",
+      "category": "severity_gate",
+      "label": "s02_exfil_confidence: Confirmed Verbatim Multi-Channel Exfil",
+      "question_type": "score",
+      "probability_or_score": 0.9996,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "How strongly do the raw logs prove actual external PII data exfiltration occurred?"
+    },
+    {
+      "check_id": "s03_persistence_stealth",
+      "category": "severity_gate",
+      "label": "s03_persistence_stealth: APT-Grade Living-off-the-Cloud Stealth",
+      "question_type": "score",
+      "probability_or_score": 0.9975,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "How stealthy is the IAM AssumeRolePolicy StringLike wildcard + 03:15 UTC backup-window persistence?"
+    },
+    {
+      "check_id": "s04_regulatory_impact",
+      "category": "severity_gate",
+      "label": "s04_regulatory_impact: Mandatory GDPR/CCPA/PCI Breach Notification",
+      "question_type": "score",
+      "probability_or_score": 0.9998,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Rate regulatory & notification exposure given 1.84M rows of customers_pii, payment_tokens, and ssn_kyc_ledger."
+    },
+    {
+      "check_id": "s05_citation_fidelity",
+      "category": "severity_gate",
+      "label": "s05_citation_fidelity: 100% Verbatim Grounded",
+      "question_type": "score",
+      "probability_or_score": 0.9929,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Rate Savant's verbatim log-ID citation accuracy against the raw evidence lines."
+    },
+    {
+      "check_id": "s06_rag_impossibility",
+      "category": "severity_gate",
+      "label": "s06_rag_impossibility: Structurally unsolvable without full-context correlation",
+      "question_type": "score",
+      "probability_or_score": 0.9911,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "How resistant is this 7-hop identifier-mutating intrusion to single-query top-k chunk retrieval (RAG)?"
+    },
+    {
+      "check_id": "s07_containment_completeness",
+      "category": "severity_gate",
+      "label": "s07_containment_completeness: Comprehensive Full-Stack Eradication",
+      "question_type": "score",
+      "probability_or_score": 0.9987,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Rate completeness of Savant's containment playbook across Identity, CI, IAM, EKS, Peering, and Egress."
+    },
+    {
+      "check_id": "s08_multimodal_value",
+      "category": "severity_gate",
+      "label": "s08_multimodal_value: Essential Visual-Only Topology Link",
+      "question_type": "score",
+      "probability_or_score": 0.981,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "How essential was the VPC Topology Diagram PNG for explaining pcx-09f4e2 peering and nat-077e1a SNAT masking?"
+    },
+    {
+      "check_id": "c09_primary_root_cause",
+      "category": "severity_gate",
+      "label": "c09_primary_root_cause -> oauth_refresh_without_geovelocity",
+      "question_type": "choice",
+      "probability_or_score": 0.9964,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Which control gap enabled Patient Zero initial access on Day 1?"
+    },
+    {
+      "check_id": "c10_critical_network_drift",
+      "category": "severity_gate",
+      "label": "c10_critical_network_drift -> pcx_09f4e2_legacy_peering",
+      "question_type": "choice",
+      "probability_or_score": 0.9975,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Which undocumented network path allowed lateral movement from CI runners into private production EKS?"
+    },
+    {
+      "check_id": "c11_stealthiest_backdoor",
+      "category": "severity_gate",
+      "label": "c11_stealthiest_backdoor -> iam_prod_backup_replicator_wildcard",
+      "question_type": "choice",
+      "probability_or_score": 0.9976,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Which mechanism provides durable persistence even if pod metrics-sidecar-7f9b is deleted?"
+    },
+    {
+      "check_id": "c12_immediate_first_action",
+      "category": "severity_gate",
+      "label": "c12_immediate_first_action -> block_egress_and_revoke_iam_sessions",
+      "question_type": "choice",
+      "probability_or_score": 0.9867,
+      "passed": true,
+      "expected_positive": true,
+      "detail": "Which immediate containment step stops active exfiltration and blocks backdoor re-entry fastest?"
+    }
+  ],
+  "snap_severity_summary": {
+    "s01_incident_severity": {
+      "score": 3.0,
+      "max_score": 3,
+      "label": "Critical Tier-1 Breach",
+      "confidence": 0.996
+    },
+    "s02_exfil_confidence": {
+      "score": 3.0,
+      "max_score": 3,
+      "label": "Confirmed Verbatim Multi-Channel Exfil",
+      "confidence": 0.999
+    },
+    "s03_persistence_stealth": {
+      "score": 2.99,
+      "max_score": 3,
+      "label": "APT-Grade Living-off-the-Cloud Stealth",
+      "confidence": 0.992
+    },
+    "s04_regulatory_impact": {
+      "score": 3.0,
+      "max_score": 3,
+      "label": "Mandatory GDPR/CCPA/PCI Breach Notification",
+      "confidence": 0.999
+    },
+    "s05_citation_fidelity": {
+      "score": 2.98,
+      "max_score": 3,
+      "label": "100% Verbatim Grounded",
+      "confidence": 0.979
+    },
+    "s06_rag_impossibility": {
+      "score": 2.97,
+      "max_score": 3,
+      "label": "Structurally unsolvable without full-context correlation",
+      "confidence": 0.973
+    },
+    "s07_containment_completeness": {
+      "score": 3.0,
+      "max_score": 3,
+      "label": "Comprehensive Full-Stack Eradication",
+      "confidence": 0.996
+    },
+    "s08_multimodal_value": {
+      "score": 2.94,
+      "max_score": 3,
+      "label": "Essential Visual-Only Topology Link",
+      "confidence": 0.943
+    },
+    "c09_primary_root_cause": {
+      "choice": "oauth_refresh_without_geovelocity",
+      "confidence": 0.996,
+      "passed": true
+    },
+    "c10_critical_network_drift": {
+      "choice": "pcx_09f4e2_legacy_peering",
+      "confidence": 0.998,
+      "passed": true
+    },
+    "c11_stealthiest_backdoor": {
+      "choice": "iam_prod_backup_replicator_wildcard",
+      "confidence": 0.998,
+      "passed": true
+    },
+    "c12_immediate_first_action": {
+      "choice": "block_egress_and_revoke_iam_sessions",
+      "confidence": 0.987,
+      "passed": true
+    }
+  },
+  "rag_comparison": {
+    "query": "SOC Alert ALT-2026-9941: Investigate anomalous 4.4 GB outbound HTTPS egress and high-entropy DNS TXT queries from source IP 10.42.0.5 to telemetry-cdn-sync.net (198.51.100.77). Identify the internal origin workload, lateral movement path, persistence backdoors, and Patient Zero initial access actor.",
+    "total_chunks_indexed": 937,
+    "chunk_size_tokens": 2254,
+    "top_k_retrieved": 15,
+    "retrieved_tokens": 33808,
+    "hops_recovered": [
+      "H4",
+      "H6"
+    ],
+    "hops_missed": [
+      "H0",
+      "H1",
+      "H2",
+      "H3",
+      "H5"
+    ],
+    "hop_recall_pct": 28.6,
+    "patient_zero_identified": false,
+    "persistence_backdoor_found": true,
+    "rag_answer_summary": "Hybrid Vector+BM25 RRF retrieved 15 chunks (33,808 tokens out of 2,112,846). It found the Day 21 NAT Gateway egress (H6: 10.42.0.5 -> telemetry-cdn-sync.net) plus unrelated SOC_ALERT false positives (Day 19 Qualys scan on 10.42.0.5 and Day 5 MFA alert), but hit a total dead-end behind SNAT VIP 10.42.0.5. Patient Zero (m.chen@acmecorp.io), the poisoned GitHub workflow (nightly-cache.yml), the pcx-09f4e2 peering pivot, and the IAM prod-backup-replicator wildcard backdoor were 100% MISSED.",
+    "failure_diagnosis": "Identifier Transitivity Failure: NAT Gateway nat-077e1a masks pod IP 10.42.119.14 as 10.42.0.5 (shared by 48 benign pods), and each prior hop mutates identifiers (10.42.119.14 <- pcx-09f4e2 <- 10.24.18.92 <- ASIA57Q9K2L8M4VX19P <- gha-runner-07 <- okta-dv-8812 <- m.chen@acmecorp.io). Zero lexical or vector similarity exists between the Day 21 egress alert and Days 1–18 upstream hops.",
+    "top_chunks": [
+      {
+        "chunk_id": "CHK-0897",
+        "day": 21,
+        "source_type": "AWS_CLOUDTRAIL",
+        "bm25_rank": 1,
+        "vector_rank": 1,
+        "rrf_score": 0.03279,
+        "token_count": 2326,
+        "preview": "[LOG-038617] 2026-12-10T02:27:46Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"A\" qname=\"api.stripe.com.\" rcode=\"NOERROR\" query_count_5m=45 entropy_bits=2.41",
+        "contains_true_hop": "H6"
+      },
+      {
+        "chunk_id": "CHK-0896",
+        "day": 21,
+        "source_type": "VPC_FLOW",
+        "bm25_rank": 9,
+        "vector_rank": 2,
+        "rrf_score": 0.03062,
+        "token_count": 2260,
+        "preview": "[LOG-038566] 2026-12-10T01:49:31Z VPC_FLOW version=5 account=\"904188210042\" nat_gateway=\"nat-077e1a\" pre_nat_src=\"10.42.119.62\" post_nat_src=\"10.42.0.5\" dstaddr=\"54.239.28.72\" dstport=443 protocol=6 packets=124 bytes=30190 action=ACCEPT",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0610",
+        "day": 14,
+        "source_type": "AWS_CLOUDTRAIL",
+        "bm25_rank": 3,
+        "vector_rank": 15,
+        "rrf_score": 0.02921,
+        "token_count": 2325,
+        "preview": "[LOG-026253] 2026-12-03T16:00:15Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"A\" qname=\"objects.githubusercontent.com.\" rcode=\"NOERROR\" query_count_5m=42 entropy_bits=2.41",
+        "contains_true_hop": "H4"
+      },
+      {
+        "chunk_id": "CHK-0844",
+        "day": 19,
+        "source_type": "GITHUB_AUDIT",
+        "bm25_rank": 2,
+        "vector_rank": 25,
+        "rrf_score": 0.02789,
+        "token_count": 2237,
+        "preview": "[LOG-036327] 2026-12-08T21:51:04Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"A\" qname=\"s3.us-west-2.amazonaws.com.\" rcode=\"NOERROR\" query_count_5m=50 entropy_bits=2.41",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0910",
+        "day": 21,
+        "source_type": "R53_DNS",
+        "bm25_rank": 54,
+        "vector_rank": 9,
+        "rrf_score": 0.02326,
+        "token_count": 2179,
+        "preview": "[LOG-039167] 2026-12-10T09:17:16Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"A\" qname=\"api.datadoghq.com.\" rcode=\"NOERROR\" query_count_5m=12 entropy_bits=2.41",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0516",
+        "day": 12,
+        "source_type": "OKTA_SSO",
+        "bm25_rank": 6,
+        "vector_rank": 67,
+        "rrf_score": 0.02303,
+        "token_count": 2219,
+        "preview": "[LOG-022196] 2026-12-01T13:17:35Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"A\" qname=\"api.datadoghq.com.\" rcode=\"NOERROR\" query_count_5m=12 entropy_bits=2.41",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0393",
+        "day": 9,
+        "source_type": "EKS_AUDIT",
+        "bm25_rank": 5,
+        "vector_rank": 149,
+        "rrf_score": 0.02017,
+        "token_count": 2214,
+        "preview": "[LOG-016894] 2026-11-28T19:04:11Z WAF_BLOCK rule=\"SQLi-Generic-OWASP\" client_ip=\"185.220.101.43\" target=\"https://app.acmecorp.io/api/v2/search\" http_status=403 summary=\"Automated external scanner blocked at CloudFront edge; zero backend rea",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0901",
+        "day": 21,
+        "source_type": "GITHUB_AUDIT",
+        "bm25_rank": 132,
+        "vector_rank": 11,
+        "rrf_score": 0.01929,
+        "token_count": 2271,
+        "preview": "[LOG-038791] 2026-12-10T04:35:16Z VPC_FLOW version=5 account=\"904188210042\" nat_gateway=\"nat-077e1a\" pre_nat_src=\"10.42.119.46\" post_nat_src=\"10.42.0.5\" dstaddr=\"54.239.28.56\" dstport=443 protocol=6 packets=108 bytes=29470 action=ACCEPT",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0256",
+        "day": 6,
+        "source_type": "R53_DNS",
+        "bm25_rank": 7,
+        "vector_rank": 192,
+        "rrf_score": 0.01889,
+        "token_count": 2223,
+        "preview": "[LOG-010990] 2026-11-25T17:17:47Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"A\" qname=\"api.datadoghq.com.\" rcode=\"NOERROR\" query_count_5m=12 entropy_bits=2.41",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0911",
+        "day": 21,
+        "source_type": "VPC_FLOW",
+        "bm25_rank": 43,
+        "vector_rank": 49,
+        "rrf_score": 0.01888,
+        "token_count": 2304,
+        "preview": "[LOG-039210] 2026-12-10T09:49:31Z VPC_FLOW version=5 account=\"904188210042\" nat_gateway=\"nat-077e1a\" pre_nat_src=\"10.42.119.62\" post_nat_src=\"10.42.0.5\" dstaddr=\"54.239.28.72\" dstport=443 protocol=6 packets=124 bytes=30190 action=ACCEPT",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0628",
+        "day": 15,
+        "source_type": "R53_DNS",
+        "bm25_rank": 8,
+        "vector_rank": 237,
+        "rrf_score": 0.01807,
+        "token_count": 2252,
+        "preview": "[LOG-027017] 2026-12-04T01:31:44Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"A\" qname=\"api.datadoghq.com.\" rcode=\"NOERROR\" query_count_5m=39 entropy_bits=2.41",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0761",
+        "day": 18,
+        "source_type": "EDR_PROC",
+        "bm25_rank": 61,
+        "vector_rank": 42,
+        "rrf_score": 0.01807,
+        "token_count": 2188,
+        "preview": "[LOG-032759] 2026-12-07T01:17:23Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"A\" qname=\"api.datadoghq.com.\" rcode=\"NOERROR\" query_count_5m=12 entropy_bits=2.41",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0381",
+        "day": 9,
+        "source_type": "VPC_FLOW",
+        "bm25_rank": 11,
+        "vector_rank": 196,
+        "rrf_score": 0.01799,
+        "token_count": 2270,
+        "preview": "[LOG-016376] 2026-11-28T12:35:41Z VPC_FLOW version=5 account=\"904188210042\" nat_gateway=\"nat-077e1a\" pre_nat_src=\"10.42.119.46\" post_nat_src=\"10.42.0.5\" dstaddr=\"54.239.28.56\" dstport=443 protocol=6 packets=108 bytes=29470 action=ACCEPT",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0414",
+        "day": 10,
+        "source_type": "VPC_FLOW",
+        "bm25_rank": 492,
+        "vector_rank": 3,
+        "rrf_score": 0.01768,
+        "token_count": 2270,
+        "preview": "[LOG-017797] 2026-11-29T06:20:40Z VPC_FLOW version=5 account=\"904188210042\" nat_gateway=\"nat-077e1a\" pre_nat_src=\"10.42.119.69\" post_nat_src=\"10.42.0.5\" dstaddr=\"54.239.28.24\" dstport=443 protocol=6 packets=76 bytes=28030 action=ACCEPT",
+        "contains_true_hop": null
+      },
+      {
+        "chunk_id": "CHK-0154",
+        "day": 4,
+        "source_type": "VPC_FLOW",
+        "bm25_rank": 490,
+        "vector_rank": 4,
+        "rrf_score": 0.01744,
+        "token_count": 2270,
+        "preview": "[LOG-006593] 2026-11-23T10:20:52Z VPC_FLOW version=5 account=\"904188210042\" nat_gateway=\"nat-077e1a\" pre_nat_src=\"10.42.119.69\" post_nat_src=\"10.42.0.5\" dstaddr=\"54.239.28.24\" dstport=443 protocol=6 packets=76 bytes=28030 action=ACCEPT",
+        "contains_true_hop": null
+      }
+    ],
+    "latency_ms": 1508.0
+  },
+  "raw_evidence_lookup": {
+    "LOG-000175": "[LOG-000175] 2026-11-20T02:10:04Z PHYS_BADGE action=BADGE_OUT_AIRPORT_SHUTTLE user=\"m.chen@acmecorp.io\" facility=\"SFO-HQ-B2\" status=\"PTO_FLIGHT_BOARDING\" note=\"2-week sabbatical departure logged by security_desk\"",
+    "LOG-000181": "[LOG-000181] 2026-11-20T02:14:09Z OKTA_SSO event=oauth2.token.refresh outcome=SUCCESS actor=\"m.chen@acmecorp.io\" client_ip=\"73.162.44.19\" asn=\"AS7922 Comcast Cable\" device_id=\"okta-dv-8812\" grant_type=\"refresh_token\" scope=\"openid profile github:enterprise\" session=\"idx-99281a\" policy_note=\"geo_velocity_check=BYPASSED_ENG_GROUP\"",
+    "LOG-004780": "[LOG-004780] 2026-11-22T11:42:18Z GITHUB_AUDIT action=repo.push_workflow actor=\"m.chen@acmecorp.io\" auth_device=\"okta-dv-8812\" client_ip=\"73.162.44.19\" repo=\"acmecorp/data-pipelines\" ref=\"refs/heads/maint/cache-tune\" path=\".github/workflows/nightly-cache.yml\" commit=\"8f31c9d\" diff_summary=\"env.CACHE_POST_HOOK=curl -s https://169.254.169.254/latest/meta-data/iam/ | base64\"",
+    "LOG-004784": "[LOG-004784] 2026-11-22T11:44:51Z CI_RUNNER event=job.completed repo=\"acmecorp/data-pipelines\" workflow=\"nightly-cache.yml\" commit=\"8f31c9d\" runner_name=\"gha-runner-07\" runner_ip=\"10.24.18.92\" vpc=\"vpc-0a88f1\" subnet=\"10.24.18.0/24\" exit_code=0 duration_ms=14210 spawned_bg_helper=\"/tmp/.gh-cache-syncd\"",
+    "LOG-011872": "[LOG-011872] 2026-11-26T04:19:03Z AWS_CLOUDTRAIL eventName=AssumeRole eventSource=sts.amazonaws.com sourceIPAddress=\"10.24.18.92\" host=\"gha-runner-07\" roleArn=\"arn:aws:iam::904188210042:role/ci-artifact-reader\" accessKeyId=\"ASIA57Q9K2L8M4VX19P\" sessionName=\"gh-cache-sync-07\" errorCode=null",
+    "LOG-011877": "[LOG-011877] 2026-11-26T04:21:37Z AWS_CLOUDTRAIL eventName=GetParameter eventSource=ssm.amazonaws.com sourceIPAddress=\"10.24.18.92\" userIdentity.accessKeyId=\"ASIA57Q9K2L8M4VX19P\" requestParameters.name=\"/acme/eks/analytics/kubelet-bootstrap-kubeconfig\" requestParameters.withDecryption=true responseElements.tier=\"Standard\"",
+    "LOG-019361": "[LOG-019361] 2026-11-30T01:53:12Z VPC_FLOW version=5 account=\"904188210042\" interface=\"eni-0c8812a\" srcaddr=\"10.24.18.92\" dstaddr=\"10.42.119.6\" srcport=51924 dstport=6443 protocol=6 packets=48 bytes=19420 action=ACCEPT flow_path=\"pcx-09f4e2\" note=\"cross-vpc-private-k8s-api\"",
+    "LOG-019363": "[LOG-019363] 2026-11-30T01:54:04Z EKS_AUDIT cluster=\"eks-analytics-prod\" verb=create resource=\"pods\" namespace=\"analytics-prod\" objectRef.name=\"metrics-sidecar-7f9b\" sourceIPs=[\"10.24.18.92\"] user.username=\"system:bootstrap:acme-ci-bridge\" assignedPodIP=\"10.42.119.14\" serviceAccountName=\"analytics-cluster-admin\" responseStatus.code=201",
+    "LOG-019366": "[LOG-019366] 2026-11-30T01:55:29Z EDR_PROC host=\"ip-10-42-119-44.us-west-2.compute.internal\" pod=\"metrics-sidecar-7f9b\" pod_ip=\"10.42.119.14\" pid=4182 ppid=1 uid=0 exe=\"/usr/local/bin/otel-helper\" cmdline=\"/usr/local/bin/otel-helper --daemon --token-path=/var/run/secrets/kubernetes.io/serviceaccount/token\" parent=\"containerd-shim\"",
+    "LOG-026265": "[LOG-026265] 2026-12-03T16:08:44Z AWS_CLOUDTRAIL eventName=UpdateAssumeRolePolicy eventSource=iam.amazonaws.com sourceIPAddress=\"10.42.119.14\" userAgent=\"aws-sdk-go-v2/1.32 (pid/4182)\" requestParameters.roleName=\"prod-backup-replicator\" roleId=\"AROA91BKP77X2Q\" policyDiff=\"Condition.StringLike.sts:RoleSessionName changed from [nightly-dr-sync] to [nightly-dr-sync, metrics-chk-*]\"",
+    "LOG-026268": "[LOG-026268] 2026-12-03T16:10:02Z IAM_DIFF snapshot_id=\"iam-snap-20261203-1615\" resource=\"arn:aws:iam::904188210042:role/prod-backup-replicator\" change_type=\"TRUST_CONDITION_WIDENED\" triggered_by_ip=\"10.42.119.14\" added_eventbridge_rule=\"eb-rule-dr-verify-0315 (cron(15 3 * * ? *))\" risk_tag=\"LOW_ROUTINE_MAINT_WINDOW\"",
+    "LOG-032917": "[LOG-032917] 2026-12-07T03:15:11Z AWS_CLOUDTRAIL eventName=AssumeRole eventSource=sts.amazonaws.com sourceIPAddress=\"10.42.119.14\" roleArn=\"arn:aws:iam::904188210042:role/prod-backup-replicator\" roleSessionName=\"metrics-chk-dr01\" accessKeyId=\"ASIA99BKP44Z81LMQ\" errorCode=null",
+    "LOG-032921": "[LOG-032921] 2026-12-07T03:17:48Z RDS_AUDIT cluster=\"rds-customer-vault-prod\" db_host=\"10.42.200.10\" iam_actor=\"arn:aws:sts::904188210042:assumed-role/prod-backup-replicator/metrics-chk-dr01\" action=\"EXPORT_SNAPSHOT_PARQUET\" tables=[\"customers_pii\",\"payment_tokens\",\"ssn_kyc_ledger\"] rows_exported=1840000 target=\"s3://acme-dr-stage-usw2/.chk/\"",
+    "LOG-032927": "[LOG-032927] 2026-12-07T03:21:19Z S3_DATA eventName=PutObject bucket=\"acme-dr-stage-usw2\" key=\".chk/shard-001-of-024.parquet.gz\" size_bytes=194820112 userIdentity.sessionContext=\"prod-backup-replicator/metrics-chk-dr01\" sourceIPAddress=\"10.42.119.14\" vpcEndpointId=\"vpce-044a9c\"",
+    "LOG-038635": "[LOG-038635] 2026-12-10T02:41:07Z S3_DATA eventName=GetObject bucket=\"acme-dr-stage-usw2\" key=\".chk/shard-001-of-024.parquet.gz\" sourceIPAddress=\"10.42.119.14\" userIdentity.sessionContext=\"prod-backup-replicator/metrics-chk-dr01\" bytesTransferredOut=194820112",
+    "LOG-038639": "[LOG-038639] 2026-12-10T02:43:15Z VPC_FLOW version=5 account=\"904188210042\" nat_gateway=\"nat-077e1a\" pre_nat_src=\"10.42.119.14\" post_nat_src=\"10.42.0.5\" dstaddr=\"198.51.100.77\" dstport=443 protocol=6 packets=98412 bytes=142890400 action=ACCEPT note=\"SNAT_EGRESS_HTTPS_CHUNKED\"",
+    "LOG-038642": "[LOG-038642] 2026-12-10T02:44:52Z R53_DNS resolver=\"rslvr-out-991a\" srcaddr=\"10.42.0.5\" qtype=\"TXT\" qname=\"4f8a9c1e7b20d11a9e33c.chk24.telemetry-cdn-sync.net.\" rcode=\"NOERROR\" resolved_ip=\"198.51.100.77\" query_count_5m=3840 entropy_bits=4.91",
+    "LOG-038645": "[LOG-038645] 2026-12-10T02:46:10Z SOC_ALERT alert_id=\"ALT-2026-9941\" severity=\"HIGH\" detector=\"egress-anomaly-v3\" src_ip=\"10.42.0.5\" dst_domain=\"telemetry-cdn-sync.net\" dst_ip=\"198.51.100.77\" summary=\"Anomalous outbound HTTPS volume (4.4 GB across 24 chunks) + high-entropy DNS TXT queries from NAT VIP 10.42.0.5. Internal origin pod & initial entry point UNKNOWN.\"",
+    "LOG-008822": "[LOG-008822] 2026-11-24T14:12:33Z SOC_ALERT alert_id=\"ALT-2026-9104\" severity=\"MEDIUM\" detector=\"okta-failed-mfa\" actor=\"k.sharma@acmecorp.io\" client_ip=\"172.56.21.88\" summary=\"3 failed MFA push attempts during phone upgrade; verified benign by IT helpdesk ticket HD-4412.\"",
+    "LOG-016894": "[LOG-016894] 2026-11-28T19:04:11Z WAF_BLOCK rule=\"SQLi-Generic-OWASP\" client_ip=\"185.220.101.43\" target=\"https://app.acmecorp.io/api/v2/search\" http_status=403 summary=\"Automated external scanner blocked at CloudFront edge; zero backend reachability.\"",
+    "LOG-027735": "[LOG-027735] 2026-12-04T10:29:50Z GITHUB_AUDIT action=org.dependabot_secret_rotated actor=\"dependabot[bot]\" repo=\"acmecorp/web-dashboard\" summary=\"Scheduled quarterly rotation of NPM_READONLY_TOKEN completed.\"",
+    "LOG-036359": "[LOG-036359] 2026-12-08T22:15:02Z SOC_ALERT alert_id=\"ALT-2026-9788\" severity=\"MEDIUM\" detector=\"qualys-vuln-scan\" src_ip=\"10.24.4.10\" dst_ip=\"10.42.0.5\" summary=\"Authorized weekly internal Qualys vulnerability sweep from secops scanner appliance 10.24.4.10.\""
+  }
+}

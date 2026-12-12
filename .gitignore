@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments & secrets
+.venv
+.env
+.env.*
+!.env.example
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Large generated raw telemetry dumps (keep golden_replay.json & sample dumps tracked)
+backend/data/generated_*.log
+backend/data/generated_*.jsonl
+backend/data/packed_*.log
