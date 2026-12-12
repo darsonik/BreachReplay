@@ -1,7 +1,8 @@
 # BreachReplay — Zero-RAG Full-Incident Attack Chain Reconstructor
 
 > **Built for [The Contextmaxxing Competition](https://subq.ai/contextmax) (`#BuiltWithSavant #contest`)**  
-> Powered by **SubQ Savant 1.4** (`subq-savant-1.4`, 4M-token context window) + **SubQ Snap 1.3** (`subq-snap-1.3`, System-One Decisions API).
+> Powered by **SubQ Savant 1.4** (`subq-savant-1.4`, 4M-token context window) + **SubQ Snap 1.3** (`subq-snap-1.3`, System-One Decisions API).  
+> **Deep-Dive Engineering Doc:** See [**ARCHITECTURE.md**](./ARCHITECTURE.md) for full data-flow diagrams, mathematical RAG failure analysis, and SubQ API contracts.
 
 **BreachReplay** feeds **weeks of multi-source enterprise security telemetry** (Okta SSO, GitHub Enterprise Audit, Self-Hosted CI Runners, AWS CloudTrail, SSM, EKS Kubernetes Audit, Linux EDR, IAM Policy Snapshots, RDS Aurora Audit, S3 Data Events, VPC Flow Logs, and Route53 DNS) **plus the enterprise Cloud & VPC Topology Diagram PNG** into **one single SubQ Savant 1.4 request** to reconstruct "low-and-slow" APT intrusions end-to-end—with **zero chunking and zero RAG**.
 
