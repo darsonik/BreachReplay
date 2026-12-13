@@ -9,6 +9,8 @@ import {
   Layers,
   Loader2,
   Network,
+  PanelRightClose,
+  PanelRightOpen,
   PlayCircle,
   Shield,
   Sparkles,
@@ -33,6 +35,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<RightTab>('evidence');
   const [showRagOverlay, setShowRagOverlay] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [rightPanelCollapsed, setRightPanelCollapsed] = useState<boolean>(false);
 
   const [hasEnvKey, setHasEnvKey] = useState<boolean>(false);
   const [customApiKey, setCustomApiKey] = useState<string>('');
@@ -267,7 +270,10 @@ export function App() {
           <button
             onClick={() => {
               setShowRagOverlay((v) => !v);
-              if (!showRagOverlay) setActiveTab('rag');
+              if (!showRagOverlay) {
+                setActiveTab('rag');
+                setRightPanelCollapsed(false);
+              }
             }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
               showRagOverlay
@@ -455,8 +461,9 @@ export function App() {
             onClick={() => {
               setShowRagOverlay(true);
               setActiveTab('rag');
+              setRightPanelCollapsed(false);
             }}
-            className="rounded-lg bg-rose-950/25 border border-rose-500/40 px-3 py-1.5 cursor-pointer hover:bg-rose-950/40 transition"
+            className="rounded-lg bg-rose-950/25 border border-rose-500/40 px-3 py-1.5 cursor-pointer hover:bg-rose-950/40 transition min-w-0"
           >
             <div className="text-[10px] font-mono uppercase text-rose-300">
               Hybrid Vector+BM25 RAG
@@ -500,27 +507,50 @@ export function App() {
         </div>
       ) : (
         <div className="flex-1 flex min-h-0 overflow-hidden">
-          {/* Left/Center: Interactive React Flow Attack Chain Graph + 21-Day Replay Scrubber */}
-          <div className="w-[61%] flex flex-col border-r border-slate-800/90 min-h-0">
-            {/* Incident Banner above canvas */}
-            <div className="px-4 py-2 bg-[#090f1d] border-b border-slate-800/80 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-white truncate">
+          {/* Left/Center: Interactive React Flow Attack Chain Graph + Replay Scrubber */}
+          <div className="flex-1 min-w-0 flex flex-col border-r border-slate-800/90 min-h-0">
+            {/* Clean non-overlapping Incident Banner above canvas */}
+            <div className="px-4 py-2 bg-[#090f1d] border-b border-slate-800/80 flex items-center justify-between gap-3 min-w-0">
+              <div className="min-w-0 flex-1 overflow-hidden">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div
+                    className="text-xs font-bold text-white truncate"
+                    title={bundle.reconstruction.incident_title}
+                  >
                     {bundle.reconstruction.incident_title}
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 font-mono text-[10px] text-rose-300 shrink-0">
-                    Exfil: {bundle.reconstruction.exfiltration_summary.estimated_volume} →{' '}
-                    {bundle.reconstruction.exfiltration_summary.destination}
-                  </span>
+                  </div>
+                  <div
+                    title={`Exfiltration: ${bundle.reconstruction.exfiltration_summary.estimated_volume} -> ${bundle.reconstruction.exfiltration_summary.destination}`}
+                    className="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 font-mono text-[10px] text-rose-300 truncate max-w-[260px] shrink-0"
+                  >
+                    Exfil → {bundle.reconstruction.exfiltration_summary.destination}
+                  </div>
                 </div>
-                <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                <p
+                  className="text-[11px] text-slate-400 truncate mt-0.5"
+                  title={bundle.reconstruction.executive_summary}
+                >
                   {bundle.reconstruction.executive_summary}
                 </p>
               </div>
-              <span className="font-mono text-[10px] text-slate-500 shrink-0">
-                Click any hop node to inspect raw logs
-              </span>
+
+              <button
+                onClick={() => setRightPanelCollapsed((c) => !c)}
+                title={rightPanelCollapsed ? 'Expand Inspector Panel' : 'Collapse Inspector Panel'}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-medium shrink-0 transition cursor-pointer"
+              >
+                {rightPanelCollapsed ? (
+                  <>
+                    <PanelRightOpen className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Show Panel</span>
+                  </>
+                ) : (
+                  <>
+                    <PanelRightClose className="w-3.5 h-3.5 text-slate-300" />
+                    <span>Hide Panel</span>
+                  </>
+                )}
+              </button>
             </div>
 
             <div className="flex-1 min-h-0 relative">
@@ -534,6 +564,7 @@ export function App() {
                 }}
                 showRagOverlay={showRagOverlay}
                 ragRecoveredHops={bundle.rag_comparison.hops_recovered}
+                layoutTrigger={rightPanelCollapsed}
               />
             </div>
 
@@ -552,10 +583,17 @@ export function App() {
             />
           </div>
 
-          {/* Right Intelligence Dock (39% width) */}
-          <div className="w-[39%] flex flex-col bg-[#080d19] min-h-0">
-            {/* 5 Forensic Tabs */}
-            <div className="grid grid-cols-5 border-b border-slate-800 bg-[#0a1020] shrink-0">
+          {/* Right Intelligence Dock — Collapsible into slim icon rail */}
+          {rightPanelCollapsed ? (
+            <aside className="w-12 shrink-0 bg-[#0a1020] flex flex-col items-center py-2.5 gap-2 border-l border-slate-800">
+              <button
+                onClick={() => setRightPanelCollapsed(false)}
+                title="Expand Forensic Inspector"
+                className="p-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 transition cursor-pointer mb-1"
+              >
+                <PanelRightOpen className="w-4 h-4" />
+              </button>
+
               {(
                 [
                   { id: 'evidence', label: 'Hop Evidence', icon: FileSearch },
@@ -570,64 +608,109 @@ export function App() {
                 return (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`py-2.5 px-1.5 flex flex-col items-center gap-1 text-[11px] font-semibold border-b-2 transition cursor-pointer ${
+                    title={tab.label}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      setRightPanelCollapsed(false);
+                    }}
+                    className={`p-2 rounded-lg border transition cursor-pointer ${
                       active
-                        ? 'border-cyan-400 text-cyan-300 bg-cyan-500/10'
-                        : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
+                        ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-300'
+                        : 'bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span className="truncate">{tab.label}</span>
+                    <Icon className="w-4 h-4" />
                   </button>
                 );
               })}
-            </div>
+            </aside>
+          ) : (
+            <aside className="w-[430px] xl:w-[475px] shrink-0 flex flex-col bg-[#080d19] min-h-0">
+              {/* 5 Forensic Tabs + Collapse Icon */}
+              <div className="flex items-stretch border-b border-slate-800 bg-[#0a1020] shrink-0">
+                <div className="flex-1 grid grid-cols-5 min-w-0">
+                  {(
+                    [
+                      { id: 'evidence', label: 'Evidence', icon: FileSearch },
+                      { id: 'rag', label: 'Why RAG Fails', icon: Layers },
+                      { id: 'snap', label: 'Snap Checks', icon: Zap },
+                      { id: 'topology', label: 'VPC & CoT', icon: Network },
+                      { id: 'chat', label: 'Cached Q&A', icon: Terminal },
+                    ] as const
+                  ).map((tab) => {
+                    const Icon = tab.icon;
+                    const active = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`py-2.5 px-1 flex flex-col items-center gap-1 text-[10.5px] font-semibold border-b-2 transition cursor-pointer min-w-0 ${
+                          active
+                            ? 'border-cyan-400 text-cyan-300 bg-cyan-500/10'
+                            : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate max-w-full">{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-            {/* Tab Body */}
-            <div className="flex-1 overflow-y-auto min-h-0">
-              {activeTab === 'evidence' && (
-                <EvidenceInspector
-                  node={selectedNode}
-                  edges={bundle.reconstruction.edges}
-                  rawEvidenceLookup={bundle.raw_evidence_lookup}
-                />
-              )}
-              {activeTab === 'rag' && (
-                <RagComparison
-                  rag={bundle.rag_comparison}
-                  nodes={bundle.reconstruction.nodes}
-                  savantPromptTokens={bundle.telemetry.savant_prompt_tokens}
-                  showRagOverlay={showRagOverlay}
-                  onToggleRagOverlay={() => setShowRagOverlay((v) => !v)}
-                />
-              )}
-              {activeTab === 'snap' && (
-                <SnapMatrix
-                  checks={bundle.snap_checks}
-                  windows={bundle.snap_windows}
-                  stage1LatencyMs={bundle.telemetry.snap_stage1_latency_ms}
-                  stage3LatencyMs={bundle.telemetry.snap_stage3_latency_ms}
-                  noiseReductionPct={bundle.telemetry.noise_reduction_pct}
-                />
-              )}
-              {activeTab === 'topology' && (
-                <TopologyAndReasoning
-                  visualFinding={bundle.reconstruction.visual_architecture_finding}
-                  reasoningText={streamingReasoning || bundle.savant_reasoning}
-                  reasoningTokens={bundle.telemetry.savant_reasoning_tokens}
-                  isStreaming={isRunning && Boolean(streamingReasoning)}
-                />
-              )}
-              {activeTab === 'chat' && (
-                <ForensicChat
-                  playbook={bundle.reconstruction.containment_playbook}
-                  promptCacheKey={bundle.telemetry.prompt_cache_key}
-                  apiKey={customApiKey}
-                />
-              )}
-            </div>
-          </div>
+                <button
+                  onClick={() => setRightPanelCollapsed(true)}
+                  title="Collapse Inspector Panel"
+                  className="px-2.5 flex items-center justify-center border-l border-slate-800 text-slate-400 hover:text-cyan-300 hover:bg-slate-900/80 transition cursor-pointer shrink-0"
+                >
+                  <PanelRightClose className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Tab Body */}
+              <div className="flex-1 overflow-y-auto min-h-0">
+                {activeTab === 'evidence' && (
+                  <EvidenceInspector
+                    node={selectedNode}
+                    edges={bundle.reconstruction.edges}
+                    rawEvidenceLookup={bundle.raw_evidence_lookup}
+                  />
+                )}
+                {activeTab === 'rag' && (
+                  <RagComparison
+                    rag={bundle.rag_comparison}
+                    nodes={bundle.reconstruction.nodes}
+                    savantPromptTokens={bundle.telemetry.savant_prompt_tokens}
+                    showRagOverlay={showRagOverlay}
+                    onToggleRagOverlay={() => setShowRagOverlay((v) => !v)}
+                  />
+                )}
+                {activeTab === 'snap' && (
+                  <SnapMatrix
+                    checks={bundle.snap_checks}
+                    windows={bundle.snap_windows}
+                    stage1LatencyMs={bundle.telemetry.snap_stage1_latency_ms}
+                    stage3LatencyMs={bundle.telemetry.snap_stage3_latency_ms}
+                    noiseReductionPct={bundle.telemetry.noise_reduction_pct}
+                  />
+                )}
+                {activeTab === 'topology' && (
+                  <TopologyAndReasoning
+                    visualFinding={bundle.reconstruction.visual_architecture_finding}
+                    reasoningText={streamingReasoning || bundle.savant_reasoning}
+                    reasoningTokens={bundle.telemetry.savant_reasoning_tokens}
+                    isStreaming={isRunning && Boolean(streamingReasoning)}
+                  />
+                )}
+                {activeTab === 'chat' && (
+                  <ForensicChat
+                    playbook={bundle.reconstruction.containment_playbook}
+                    promptCacheKey={bundle.telemetry.prompt_cache_key}
+                    apiKey={customApiKey}
+                  />
+                )}
+              </div>
+            </aside>
+          )}
         </div>
       )}
     </div>

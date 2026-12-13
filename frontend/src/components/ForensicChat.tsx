@@ -151,9 +151,9 @@ export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatP
                 key={i}
                 className="rounded-lg bg-[#050811] border border-slate-800 p-3 space-y-1.5 text-xs"
               >
-                <div className="flex items-center justify-between gap-2 text-[10.5px] font-mono text-cyan-300">
-                  <span className="font-bold truncate">Q: {t.question}</span>
-                  <span className="shrink-0 text-emerald-400">
+                <div className="flex items-center justify-between gap-2 text-[10.5px] font-mono text-cyan-300 min-w-0">
+                  <div className="font-bold truncate min-w-0 flex-1">Q: {t.question}</div>
+                  <span className="shrink-0 whitespace-nowrap text-emerald-400">
                     cached: {t.cachedTokens.toLocaleString()} toks · {(t.latencyMs / 1000).toFixed(2)}s
                   </span>
                 </div>
