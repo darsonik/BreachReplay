@@ -1,6 +1,6 @@
 # BreachReplay — Zero-RAG Full-Incident Attack Chain Reconstructor
 
-> **Built for [The Contextmaxxing Competition](https://subq.ai/contextmax) (`#BuiltWithSavant #contest`)**  
+> **Built with [SUBQ Savant and Snap](https://subq.ai) (`#BuiltWithSavant #contest`)**  
 > Powered by **SubQ Savant 1.4** (`subq-savant-1.4`, 4M-token context window) + **SubQ Snap 1.3** (`subq-snap-1.3`, System-One Decisions API).  
 > **Deep-Dive Engineering Doc:** See [**ARCHITECTURE.md**](./ARCHITECTURE.md) for full data-flow diagrams, mathematical RAG failure analysis, and SubQ API contracts.
 
@@ -66,10 +66,12 @@ BreachReplay pairs Subquadratic's **System-One Decision Engine (`subq-snap-1.3`)
 BreachReplay ships with **both** a pre-recorded **Verified Live SubQ API Trace** (`backend/data/golden_replay.json`, so judges and viewers can explore the 2.1M+ token reconstruction immediately without configuring keys) **and** full **Live SubQ API Execution** when `SUBQ_API_KEY` is provided.
 
 ### Prerequisites
+
 - Python 3.11+ with [`uv`](https://docs.astral.sh/uv/)
 - Node.js 18+ (only required if rebuilding the React Flow frontend; production assets build to `frontend/dist`)
 
 ### 1. Install & Build
+
 ```bash
 # Install Python backend & ML retrieval baseline dependencies
 uv sync
@@ -82,6 +84,7 @@ cd ..
 ```
 
 ### 2. Configure `SUBQ_API_KEY` (Optional for Replay Mode · Required for Live Mode)
+
 ```bash
 cp .env.example .env
 # Edit .env and set SUBQ_API_KEY=your_key_from_console_subq_ai
@@ -89,10 +92,13 @@ cp .env.example .env
 ```
 
 ### 3. Launch BreachReplay
+
 ```bash
 uv run python main.py
 ```
-Open **http://127.0.0.1:8000** in your browser:
+
+Open **<http://127.0.0.1:8000>** in your browser:
+
 - Click **"Why RAG Fails Overlay"** in the header to highlight the exact 5 upstream hops missed by Hybrid Vector+BM25 RAG in crimson on the interactive React Flow DAG.
 - Click **"Replay 21-Day Intrusion"** on the bottom timeline scrubber to step chronologically from Day 01 Patient Zero (`H0`) to Day 21 SNAT Exfiltration (`H6`) while inspecting verbatim `[LOG-XXXXXX]` citations.
 - Open the **"Snap 108-Check"** tab to inspect all 108 calibrated `noul`/`choice`/`score` probabilities returned by `subq-snap-1.3` in ~1.3s.
@@ -101,6 +107,7 @@ Open **http://127.0.0.1:8000** in your browser:
 - Click **"Upload Logs"** (or **"Test Sample Contractor Breach"**) to run live reconstruction on custom incident dumps.
 
 ### CLI Benchmark & Dataset Reproduction
+
 ```bash
 # Generate the 3.5M-token raw / 2.2M-token packed 21-day APT dataset & VPC PNG
 uv run python scripts/generate_dataset.py --raw-tokens 3500000 --packed-tokens 2200000 --write-files
