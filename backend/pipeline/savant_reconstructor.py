@@ -167,7 +167,7 @@ async def ask_cached_forensic_question(
     data, latency_ms = await client.chat_completion(
         base_messages,
         reasoning_effort="low",
-        max_tokens=8192,
+        max_tokens=None,  # Omit cap per SubQ docs so reasoning + answer never truncate on 2.25M prompts
         prompt_cache_key=cache_key,
         metadata={"app": "breachreplay", "stage": "cached_forensic_qa"},
     )

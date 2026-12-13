@@ -117,7 +117,7 @@ class SubQClient:
         reasoning_effort: str = "high",
         response_schema: dict[str, Any] | None = None,
         schema_name: str = "structured_response",
-        max_tokens: int = 32768,
+        max_tokens: int | None = 65536,
         prompt_cache_key: str | None = None,
         metadata: dict[str, str] | None = None,
         model: str | None = None,
@@ -129,7 +129,7 @@ class SubQClient:
         Strictly enforces SubQ Savant rules:
           - `temperature` fixed at 1 (omitted so server uses 1)
           - `reasoning_effort` in {"low", "high", "max"} (never "none")
-          - Checks `finish_reason == "length"` and `message.content` null guard
+          - Omits `max_tokens` when None (SubQ docs recommend >16,000 or omitted so reasoning + answer fit)
         Returns `(response_json, latency_ms)`.
         """
         if not self.has_key:
@@ -141,8 +141,9 @@ class SubQClient:
             "model": model or settings.savant_model,
             "messages": messages,
             "reasoning_effort": reasoning_effort,
-            "max_tokens": max_tokens,
         }
+        if max_tokens is not None:
+            body["max_tokens"] = max_tokens
         if response_schema is not None:
             body["response_format"] = {
                 "type": "json_schema",

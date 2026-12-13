@@ -283,19 +283,24 @@ async def forensic_chat(
     if req.mode == "replay" or not resolved_key:
         return _build_replay_chat_fallback(req.question, bundle)
 
-    client = SubQClient(api_key=resolved_key)
-    packed_lines = _get_or_build_packed_lines_for_bundle(bundle)
-    diag = DATA_DIR / "vpc_topology.png"
-    res = await ask_cached_forensic_question(
-        question=req.question,
-        packed_lines=packed_lines,
-        prior_reconstruction=bundle.reconstruction,
-        client=client,
-        diagram_path=diag if diag.exists() else None,
-        prompt_cache_key=req.prompt_cache_key or bundle.telemetry.prompt_cache_key,
-    )
-    res["mode"] = "live"
-    return res
+    try:
+        client = SubQClient(api_key=resolved_key)
+        packed_lines = _get_or_build_packed_lines_for_bundle(bundle)
+        diag = DATA_DIR / "vpc_topology.png"
+        res = await ask_cached_forensic_question(
+            question=req.question,
+            packed_lines=packed_lines,
+            prior_reconstruction=bundle.reconstruction,
+            client=client,
+            diagram_path=diag if diag.exists() else None,
+            prompt_cache_key=req.prompt_cache_key or bundle.telemetry.prompt_cache_key,
+        )
+        res["mode"] = "live"
+        return res
+    except SubQAPIError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Forensic Q&A error: {exc}") from exc
 
 
 # Mount compiled frontend SPA if built
