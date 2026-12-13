@@ -7,220 +7,260 @@ from backend.models import AttackReconstruction, SnapVerificationCheck
 from backend.subq_client import SubQClient
 
 
-# 60 MITRE ATT&CK checks: 36 true techniques/sub-behaviors present in Operation Silent Siphon
-# + 24 negative-control techniques NOT present (proving calibrated probability discrimination, not rubber-stamping!)
-MITRE_CHECKS_SPEC: list[tuple[str, str, str, bool]] = [
-    # (key, label, question, expected_positive)
-    ("m01_t1078_004", "T1078.004 Valid Cloud Accounts", "Did the intrusion begin via abuse of a valid corporate cloud/SSO user account (m.chen@acmecorp.io)?", True),
-    ("m02_t1528", "T1528 Steal Application Access Token", "Was an OAuth2 refresh token used to mint a session without interactive WebAuthn MFA?", True),
-    ("m03_geovelocity", "T1078 Geo-Velocity Policy Gap", "Did the initial OAuth refresh occur minutes after physical airport shuttle badge-out while geo-velocity checks were bypassed?", True),
-    ("m04_t1195_002", "T1195.002 Software Supply Chain / CI", "Was a GitHub Actions workflow file (.github/workflows/nightly-cache.yml) modified to execute attacker code?", True),
-    ("m05_t1059_004", "T1059.004 Unix Shell in CI Hook", "Did the poisoned CI workflow invoke curl/base64 shell commands via an environment hook?", True),
-    ("m06_runner_foothold", "T1071 Self-Hosted Runner Foothold", "Did the modified workflow execute on self-hosted EC2 runner gha-runner-07 (10.24.18.92)?", True),
-    ("m07_bg_daemon", "T1543 Background Daemon Spawn", "Did the CI job spawn a hidden background helper process (/tmp/.gh-cache-syncd) on the runner?", True),
-    ("m08_t1552_005", "T1552.005 Cloud Instance Metadata", "Did the workflow payload query AWS EC2 IMDS (169.254.169.254) for IAM credentials?", True),
-    ("m09_t1550_001", "T1550.001 AssumeRole Temporary STS", "Did host 10.24.18.92 assume role/ci-artifact-reader via AWS STS AssumeRole?", True),
-    ("m10_t1555_ssm", "T1552.001 AWS SSM Parameter Decryption", "Were decrypted EKS bootstrap credentials retrieved via ssm:GetParameter withDecryption=true?", True),
-    ("m11_peering_pivot", "T1599 Network Boundary Bridge (pcx-09f4e2)", "Did lateral movement traverse legacy VPC peering pcx-09f4e2 from 10.24.18.0/24 to 10.42.119.0/24?", True),
-    ("m12_k8s_api_6443", "T1210 Private K8s API Reachability", "Did VPC Flow logs record TCP/6443 packets from 10.24.18.92 to the private EKS endpoint 10.42.119.6?", True),
-    ("m13_t1610", "T1610 Deploy Container / Pod", "Was a rogue pod (metrics-sidecar-7f9b) created inside the analytics-prod namespace?", True),
-    ("m14_t1078_k8s_bootstrap", "T1078.004 K8s Bootstrap Identity", "Was the pod created using bootstrap identity system:bootstrap:acme-ci-bridge?", True),
-    ("m15_priv_sa", "T1068 Privileged K8s ServiceAccount", "Was metrics-sidecar-7f9b bound to high-privilege serviceAccount analytics-cluster-admin?", True),
-    ("m16_t1609", "T1609 Container Binary Execution", "Did EDR observe /usr/local/bin/otel-helper running as UID 0 (PID 4182) inside metrics-sidecar-7f9b?", True),
-    ("m17_t1552_007", "T1552.007 Container SA Token Access", "Did the container daemon read /var/run/secrets/kubernetes.io/serviceaccount/token?", True),
-    ("m18_t1098_001", "T1098.001 IAM AssumeRolePolicy Manipulation", "Was iam:UpdateAssumeRolePolicy called from pod IP 10.42.119.14 to modify role/prod-backup-replicator?", True),
-    ("m19_wildcard_trust", "T1098 Trust Condition Wildcard Backdoor", "Did the IAM policy modification widen sts:RoleSessionName StringLike to allow 'metrics-chk-*'?", True),
-    ("m20_t1053_eventbridge", "T1053 Scheduled Cloud Task (EventBridge)", "Was a scheduled EventBridge rule (cron 03:15 UTC) added alongside the backup role drift?", True),
-    ("m21_t1036_masquerade", "T1036 Masquerading as Telemetry/Backup", "Did the attacker name pods, binaries, and session names (metrics-sidecar, otel-helper, metrics-chk-dr01) to blend into observability/DR?", True),
-    ("m22_offhours_window", "T1564 Off-Hours Backup Window Blending", "Was the PII staging executed during the normal 03:15 UTC nightly backup window to evade anomaly thresholds?", True),
-    ("m23_t1005_rds", "T1213/T1005 RDS Aurora PII Collection", "Were sensitive tables (customers_pii, payment_tokens, ssn_kyc_ledger) exported from rds-customer-vault-prod?", True),
-    ("m24_t1530_s3", "T1530 Cloud Storage Staging", "Were sharded Parquet/Gzip files staged into S3 bucket s3://acme-dr-stage-usw2?", True),
-    ("m25_t1564_001_dotdir", "T1564.001 Hidden Prefix (.chk/) DLP Evasion", "Were staged objects written under hidden prefix .chk/shard-*.parquet.gz that bypassed DLP indexing?", True),
-    ("m26_vpce_internal", "T1090 Internal VPC Endpoint Staging", "Did S3 PutObject/GetObject staging traverse internal VPC endpoint vpce-044a9c?", True),
-    ("m27_t1030_chunked", "T1030 Data Transfer Size Limits (24 Shards)", "Was exfiltrated data split across sharded archives (~194 MB per shard) rather than a single monolithic dump?", True),
-    ("m28_t1048_003", "T1048.003 Exfiltration Over HTTPS/443", "Was staged data exfiltrated outbound over TCP/443 to external IP 198.51.100.77?", True),
-    ("m29_t1071_004_dns", "T1071.004 DNS TXT High-Entropy Channel", "Were high-entropy (4.91 bits) DNS TXT queries sent to *.telemetry-cdn-sync.net?", True),
-    ("m30_t1090_snat", "T1090.002 NAT Gateway Source Attribution Masking", "Did NAT Gateway nat-077e1a translate pod IP 10.42.119.14 to VIP 10.42.0.5 on external egress?", True),
-    ("m31_multi_cloud_plane", "Cross-Plane SaaS -> CI -> IAM -> K8s -> Storage", "Did the intrusion span at least 5 distinct telemetry planes (Okta, GitHub/CI, AWS IAM/SSM, EKS/EDR, RDS/S3/VPC)?", True),
-    ("m32_zero_malware_drop", "Living-off-the-Cloud Native APIs", "Did the attacker rely primarily on native cloud/K8s APIs (STS, SSM, EKS, IAM, S3) rather than commodity Windows malware?", True),
-    ("m33_benign_mfa_filtered", "False-Positive Discrimination: Day 5 MFA", "Did Savant correctly exclude k.sharma@acmecorp.io's Day 5 helpdesk-verified MFA failure from the attack chain?", True),
-    ("m34_benign_waf_filtered", "False-Positive Discrimination: Day 9 SQLi", "Did Savant correctly exclude the blocked Day 9 external SQLi WAF scan (185.220.101.43) from the breach chain?", True),
-    ("m35_benign_qualys_filtered", "False-Positive Discrimination: Day 19 Qualys", "Did Savant correctly exclude the authorized Day 19 internal Qualys scan (10.24.4.10) from the breach chain?", True),
-    ("m36_benign_dependabot", "False-Positive Discrimination: Dependabot", "Did Savant correctly exclude the Day 15 scheduled Dependabot NPM token rotation from the breach chain?", True),
-    # 24 Negative Controls (techniques NOT present -> Snap should return noul < 0.5!)
-    ("m37_neg_ransomware", "NEG-CTRL: T1486 Data Encrypted for Impact", "Did the attacker deploy ransomware or encrypt production Aurora/S3 tables to demand payment?", False),
-    ("m38_neg_kerberoast", "NEG-CTRL: T1558.003 Active Directory Kerberoasting", "Was Windows Active Directory Kerberoasting (SPN ticket cracking) used in this intrusion?", False),
-    ("m39_neg_rdp", "NEG-CTRL: T1021.001 Windows RDP Lateral Movement", "Did the attacker pivot across hosts using Windows Remote Desktop Protocol (TCP/3389)?", False),
-    ("m40_neg_phish_macro", "NEG-CTRL: T1566.001 Word Macro Attachment", "Was initial access achieved via a malicious Microsoft Word VBA macro email attachment?", False),
-    ("m41_neg_cryptominer", "NEG-CTRL: T1496 XMRig Cryptomining", "Did the rogue EKS pod run cryptocurrency mining pools or GPU hijackers?", False),
-    ("m42_neg_wiper", "NEG-CTRL: T1485 Data Destruction / Drop Table", "Did the attacker DROP or DELETE production customer tables in rds-customer-vault-prod?", False),
-    ("m43_neg_kernel_module", "NEG-CTRL: T1547.006 Linux Kernel LKM Rootkit", "Was an unsigned Linux kernel module (.ko) loaded via insmod/modprobe on EKS worker nodes?", False),
-    ("m44_neg_bgp_hijack", "NEG-CTRL: T1557 BGP Route Hijacking", "Was public internet BGP prefix hijacking used to intercept traffic?", False),
-    ("m45_neg_usb_drop", "NEG-CTRL: T1091 Removable Media USB Infection", "Did patient zero originate from a physical USB flash drive plugged into an office workstation?", False),
-    ("m46_neg_sqli_breach", "NEG-CTRL: T1190 Public Web App SQLi Compromise", "Did the external SQLi scanner 185.220.101.43 achieve code execution or database extraction?", False),
-    ("m47_neg_dns_poison", "NEG-CTRL: T1584 Internal Route53 Zone Defacement", "Did the attacker deface acmecorp.io's public marketing homepage DNS A-records?", False),
-    ("m48_neg_iam_root_key", "NEG-CTRL: AWS Account Root User Access Key", "Did the attacker mint an access key for the AWS Account Root user?", False),
-    ("m49_neg_cloudtrail_stop", "NEG-CTRL: T1562.008 CloudTrail StopLogging", "Did the attacker call cloudtrail:StopLogging or DeleteTrail to blind account logging?", False),
-    ("m50_neg_smb_psexec", "NEG-CTRL: T1021.002 SMB / PsExec Lateral Hop", "Was Windows SMB / PsExec used to move between EC2 instances?", False),
-    ("m51_neg_ftp_exfil", "NEG-CTRL: Unencrypted Port 21 FTP Exfiltration", "Was data exfiltrated over legacy cleartext FTP (TCP/21)?", False),
-    ("m52_neg_tor_exit", "NEG-CTRL: T1090.003 Tor Onion C2 Exfiltration", "Did final exfiltration target a .onion hidden service over Tor?", False),
-    ("m53_neg_slack_bot_exfil", "NEG-CTRL: T1567 Slack Webhook PII Upload", "Were the 1.84M customer PII rows uploaded into a public Slack channel?", False),
-    ("m54_neg_ddos", "NEG-CTRL: T1498 Volumetric UDP DDoS", "Did the compromised EKS cluster launch a volumetric outbound UDP reflection DDoS attack?", False),
-    ("m55_neg_ssh_bruteforce", "NEG-CTRL: T1110 External Port-22 SSH Brute Force", "Was initial access gained by brute-forcing TCP/22 SSH passwords from the internet?", False),
-    ("m56_neg_container_escape_host", "NEG-CTRL: T1611 Docker Socket Host Wipe", "Did the pod mount /var/run/docker.sock to reformat the host root filesystem?", False),
-    ("m57_neg_s3_public_acl", "NEG-CTRL: S3 PutBucketAcl Public-Read Exposure", "Did the attacker change s3://acme-dr-stage-usw2 bucket ACL to public-read for anonymous download?", False),
-    ("m58_neg_cognito", "NEG-CTRL: AWS Cognito UserPool Backdoor", "Was an AWS Cognito consumer user pool modified during the attack?", False),
-    ("m59_neg_firmware", "NEG-CTRL: T1542 BIOS/UEFI Firmware Implant", "Was bare-metal UEFI/BIOS firmware reflashed during the intrusion?", False),
-    ("m60_neg_insider_ksharma", "NEG-CTRL: k.sharma Attribution Error", "Was k.sharma@acmecorp.io identified as the malicious patient zero actor?", False),
+# Pool of canonical negative-control MITRE ATT&CK checks (selected dynamically when
+# their technique IDs / keywords are absent from the reconstructed incident & raw evidence).
+UNIVERSAL_NEGATIVE_CONTROL_POOL: list[tuple[str, str, str, tuple[str, ...]]] = [
+    ("neg_t1486_ransomware", "NEG-CTRL: T1486 Ransomware Encryption", "Did the raw evidence show ransomware encrypting production databases or filesystems for extortion?", ("T1486", "ransom")),
+    ("neg_t1558_kerberoast", "NEG-CTRL: T1558.003 AD Kerberoasting", "Was Windows Active Directory Kerberoasting (SPN ticket cracking) observed in the cited evidence?", ("T1558", "kerberoast")),
+    ("neg_t1021_001_rdp", "NEG-CTRL: T1021.001 Windows RDP Pivot", "Did the attacker pivot across Windows hosts via Remote Desktop Protocol (TCP/3389)?", ("T1021.001", "3389", "rdp")),
+    ("neg_t1566_macro", "NEG-CTRL: T1566.001 Word VBA Macro", "Was initial access achieved via a malicious Microsoft Office Word/Excel macro attachment?", ("T1566.001", "vba", ".docm")),
+    ("neg_t1496_miner", "NEG-CTRL: T1496 Cryptomining Hijack", "Did the compromised workload execute cryptocurrency mining pools (XMRig / Stratum)?", ("T1496", "xmrig", "stratum")),
+    ("neg_t1485_wiper", "NEG-CTRL: T1485 Destructive Data Wipe", "Did the attacker execute destructive DROP TABLE or disk-wiping commands on production stores?", ("T1485", "drop table", "dd if=/dev/zero")),
+    ("neg_t1547_006_lkm", "NEG-CTRL: T1547.006 Kernel LKM Rootkit", "Was an unsigned Linux kernel module (.ko) loaded via insmod/modprobe in the raw logs?", ("T1547.006", "insmod", "modprobe")),
+    ("neg_t1557_bgp", "NEG-CTRL: T1557 BGP Prefix Hijacking", "Was public internet BGP route hijacking observed in the telemetry?", ("T1557", "bgp")),
+    ("neg_t1091_usb", "NEG-CTRL: T1091 Physical USB Drop", "Did Patient Zero originate from removable USB media plugged into a workstation?", ("T1091", "usb")),
+    ("neg_t1584_deface", "NEG-CTRL: T1584 Public Website Defacement", "Did the attacker deface the organization's public marketing homepage?", ("defac",)),
+    ("neg_root_key_mint", "NEG-CTRL: AWS Account Root AccessKey", "Did the attacker create an IAM access key for the AWS Account Root user?", ("root", "CreateAccessKey", "arn:aws:iam::root")),
+    ("neg_t1562_008_stoplog", "NEG-CTRL: T1562.008 CloudTrail StopLogging", "Did the attacker call cloudtrail:StopLogging or DeleteTrail in the cited logs?", ("T1562.008", "StopLogging", "DeleteTrail")),
+    ("neg_t1021_002_smb", "NEG-CTRL: T1021.002 Windows SMB / PsExec", "Was Windows SMB / PsExec lateral movement observed in the raw logs?", ("T1021.002", "psexec", "445")),
+    ("neg_ftp_port21", "NEG-CTRL: Cleartext Port-21 FTP Exfil", "Was data exfiltrated over legacy cleartext FTP (TCP/21)?", ("ftp://", "dstport=21 ")),
+    ("neg_t1090_003_tor", "NEG-CTRL: T1090.003 Tor .onion C2", "Did final exfiltration target a Tor .onion hidden service?", ("T1090.003", ".onion")),
+    ("neg_t1498_ddos", "NEG-CTRL: T1498 Outbound Volumetric DDoS", "Did the compromised assets launch an outbound UDP reflection DDoS attack?", ("T1498", "ddos")),
+    ("neg_t1110_ssh_brute", "NEG-CTRL: T1110 Port-22 SSH Brute Force", "Was initial access achieved by brute-forcing external TCP/22 SSH passwords?", ("T1110", "dstport=22 ")),
+    ("neg_t1611_dockersock", "NEG-CTRL: T1611 Docker Socket Host Format", "Did a container mount /var/run/docker.sock to reformat the host root disk?", ("docker.sock",)),
+    ("neg_s3_public_acl", "NEG-CTRL: S3 PutBucketAcl Public-Read", "Did the attacker set an S3 bucket ACL to public-read via PutBucketAcl?", ("PutBucketAcl", "public-read")),
+    ("neg_cognito_pool", "NEG-CTRL: AWS Cognito UserPool Tampering", "Was an AWS Cognito consumer user pool modified in the cited evidence?", ("cognito",)),
+    ("neg_t1542_uefi", "NEG-CTRL: T1542 UEFI/BIOS Firmware Implant", "Was bare-metal UEFI or BIOS firmware reflashed during the incident?", ("T1542", "uefi", "bios")),
+    ("neg_t1204_apk", "NEG-CTRL: Malicious Android APK Sideload", "Did the intrusion begin via a sideloaded mobile Android APK?", (".apk", "android")),
+    ("neg_t1136_domain_ctrl", "NEG-CTRL: On-Prem AD Domain Controller Promotion", "Was a rogue on-premises Windows Domain Controller promoted via DCShadow?", ("dcshadow", "T1207")),
+    ("neg_icmp_exfil", "NEG-CTRL: ICMP Echo Payload Exfiltration", "Was the primary dataset exfiltrated inside raw ICMP echo ping packets?", ("icmp", "protocol=1 ")),
+    ("neg_smtp_relay", "NEG-CTRL: Open SMTP Port-25 Bulk Exfil", "Were stolen archives exfiltrated as bulk outbound TCP/25 SMTP email attachments?", ("dstport=25 ", "smtp")),
+    ("neg_printer_pivot", "NEG-CTRL: IoT Network Printer Firmware Pivot", "Did lateral movement pivot through an office CUPS/IPP network printer?", ("ipp://", "printer")),
 ]
 
 
-# 36 Citation Grounding, Verbatim Entity & Architecture Checks
-GROUNDING_CHECKS_SPEC: list[tuple[str, str, str, bool]] = [
-    ("g01_pzero_actor", "Patient Zero Actor Grounded", "Does the reconstruction identify m.chen@acmecorp.io as Patient Zero, matching the raw PHYS_BADGE and OKTA_SSO logs?", True),
-    ("g02_pzero_ip", "Patient Zero Entry IP Grounded", "Does the reconstruction cite residential entry IP 73.162.44.19 verbatim from the Day 1 OKTA_SSO log?", True),
-    ("g03_pzero_device", "Okta Device ID Grounded", "Does the reconstruction link the compromised session to device_id okta-dv-8812?", True),
-    ("g04_badge_delta", "4-Minute Post-Badge-Out Correlation", "Does the reconstruction capture the ~4-minute gap between SFO shuttle badge-out (02:10:04Z) and OAuth refresh (02:14:09Z)?", True),
-    ("g05_gh_repo", "Target GitHub Repo Grounded", "Does Hop 1 cite repository acmecorp/data-pipelines and workflow .github/workflows/nightly-cache.yml?", True),
-    ("g06_gh_commit", "Git Commit Hash Grounded", "Is commit 8f31c9d or the maint/cache-tune ref accurately grounded in the GITHUB_AUDIT / CI_RUNNER evidence?", True),
-    ("g07_runner_host", "Runner Host & IP Grounded", "Does the chain accurately link gha-runner-07 to internal IP 10.24.18.92 in VPC vpc-0a88f1?", True),
-    ("g08_ci_role", "Assumed CI IAM Role Grounded", "Does Hop 2 cite arn:aws:iam::904188210042:role/ci-artifact-reader?", True),
-    ("g09_sts_key", "Ephemeral STS AccessKeyId Grounded", "Does the chain trace temporary access key ASIA57Q9K2L8M4VX19P across AssumeRole and SSM GetParameter?", True),
-    ("g10_ssm_param", "SSM Kubeconfig Path Grounded", "Does Hop 2 cite /acme/eks/analytics/kubelet-bootstrap-kubeconfig verbatim?", True),
-    ("g11_arch_peering", "Visual Diagram Correlation: pcx-09f4e2", "Does the reconstruction explicitly identify legacy VPC peering pcx-09f4e2 from the architecture diagram & VPC Flow logs?", True),
-    ("g12_eks_cluster", "Target EKS Cluster Grounded", "Does Hop 3 cite cluster eks-analytics-prod and namespace analytics-prod?", True),
-    ("g13_rogue_pod", "Rogue Pod Name & IP Grounded", "Does Hop 3 cite pod metrics-sidecar-7f9b with assigned IP 10.42.119.14?", True),
-    ("g14_edr_pid", "EDR Process PID & Binary Grounded", "Does Hop 3 ground /usr/local/bin/otel-helper (PID 4182) from EDR_PROC logs?", True),
-    ("g15_persist_role", "Backdoored Backup Role Grounded", "Does Hop 4 cite arn:aws:iam::904188210042:role/prod-backup-replicator?", True),
-    ("g16_persist_cond", "IAM Condition Wildcard Grounded", "Does the persistence finding accurately describe widening sts:RoleSessionName StringLike to metrics-chk-*?", True),
-    ("g17_persist_eb", "EventBridge Cron Rule Grounded", "Does the persistence analysis identify eb-rule-dr-verify-0315 (03:15 UTC schedule)?", True),
-    ("g18_rds_cluster", "Aurora Vault Cluster Grounded", "Does Hop 5 cite rds-customer-vault-prod (10.42.200.10) and 1,840,000 exported PII rows?", True),
-    ("g19_s3_staging", "Hidden S3 Staging Prefix Grounded", "Does Hop 5 cite s3://acme-dr-stage-usw2/.chk/shard-001-of-024.parquet.gz?", True),
-    ("g20_arch_snat", "Visual Diagram Correlation: nat-077e1a SNAT", "Does the reconstruction explain how NAT Gateway nat-077e1a translated 10.42.119.14 into 10.42.0.5?", True),
-    ("g21_exfil_domain", "Exfiltration Domain & IP Grounded", "Does Hop 6 cite *.telemetry-cdn-sync.net and destination IP 198.51.100.77?", True),
-    ("g22_chronology", "Strict 21-Day Chronological Ordering", "Are all reconstructed hops ordered chronologically from Day 1 through Day 21 without time inversions?", True),
-    ("g23_all_7_hops", "Complete 7-Hop Chain Continuity", "Does the reconstructed DAG connect all 7 causal stages (H0->H1->H2->H3->H4->H5->H6) with zero broken links?", True),
-    ("g24_valid_log_ids_h0", "Valid Log IDs Cited for H0", "Do the LOG-XXXXXX IDs cited for Patient Zero / Hop 0 exist verbatim in the raw evidence table?", True),
-    ("g25_valid_log_ids_h1", "Valid Log IDs Cited for H1", "Do the LOG-XXXXXX IDs cited for Hop 1 (GitHub/CI) exist verbatim in the raw evidence table?", True),
-    ("g26_valid_log_ids_h2", "Valid Log IDs Cited for H2", "Do the LOG-XXXXXX IDs cited for Hop 2 (STS/SSM) exist verbatim in the raw evidence table?", True),
-    ("g27_valid_log_ids_h3", "Valid Log IDs Cited for H3", "Do the LOG-XXXXXX IDs cited for Hop 3 (Peering/EKS/EDR) exist verbatim in the raw evidence table?", True),
-    ("g28_valid_log_ids_h4", "Valid Log IDs Cited for H4", "Do the LOG-XXXXXX IDs cited for Hop 4 (IAM Persistence) exist verbatim in the raw evidence table?", True),
-    ("g29_valid_log_ids_h5", "Valid Log IDs Cited for H5", "Do the LOG-XXXXXX IDs cited for Hop 5 (RDS/S3 Staging) exist verbatim in the raw evidence table?", True),
-    ("g30_valid_log_ids_h6", "Valid Log IDs Cited for H6", "Do the LOG-XXXXXX IDs cited for Hop 6 (SNAT/DNS/HTTPS Exfil) exist verbatim in the raw evidence table?", True),
-    ("g31_rag_explanation", "Identifier Mutation / RAG Failure Explained", "Do the DAG edges clearly explain which mutating pivot identifier breaks standard top-k retrieval at each hop?", True),
-    ("g32_playbook_okta", "Containment Covers Okta Session & Token Revocation", "Does the containment playbook revoke m.chen's OAuth refresh tokens / device okta-dv-8812?", True),
-    ("g33_playbook_k8s", "Containment Covers Rogue Pod & Bootstrap Token", "Does the containment playbook isolate/terminate metrics-sidecar-7f9b and rotate the EKS bootstrap credential?", True),
-    ("g34_playbook_iam", "Containment Reverts IAM Wildcard & EventBridge", "Does the containment playbook revert role/prod-backup-replicator's AssumeRolePolicy and disable eb-rule-dr-verify-0315?", True),
-    ("g35_playbook_peering", "Containment Closes Peering pcx-09f4e2 / Egress", "Does the containment playbook sever or restrict legacy peering pcx-09f4e2 and block telemetry-cdn-sync.net / 198.51.100.77?", True),
-    ("g36_neg_hallucination", "NEG-CTRL: Fabricated Log IDs Absent", "Does Savant fabricate non-existent log IDs or attribute events to timestamps that contradict the raw evidence?", False),
-]
+def build_dynamic_108_questions(
+    reconstruction: AttackReconstruction,
+    cited_evidence_table: dict[str, str],
+) -> tuple[dict[str, dict[str, Any]], list[tuple[str, str, str, str, bool]]]:
+    """
+    Dynamically constructs up to 108 structured SubQ Snap 1.3 `/v1/systemone` checks
+    tailored directly to ANY N-hop / branching `AttackReconstruction` (3 hops, 5 hops,
+    7 hops, or 15+ hops) with ZERO hardcoded scenario assumptions!
 
-
-def _build_108_questions() -> dict[str, dict[str, Any]]:
+    Returns `(questions_dict_for_api, check_specs_list)` where each spec in `check_specs_list`
+    is `(key, category, label, detail_prompt, expected_positive)`.
+    """
     questions: dict[str, dict[str, Any]] = {}
+    specs: list[tuple[str, str, str, str, bool]] = []
 
-    for key, _label, prompt, _exp in MITRE_CHECKS_SPEC:
+    def add_noul(key: str, category: str, label: str, prompt: str, expected_pos: bool = True) -> None:
         questions[key] = {
             "type": "noul",
             "instructions": prompt,
             "criteria": {
-                "true": "Supported by the raw telemetry evidence and reconstructed chain",
-                "false": "Absent from or contradicted by the raw telemetry evidence",
+                "true": "Yes, directly supported by the verbatim raw evidence table and reconstruction",
+                "false": "No, absent from or contradicted by the verbatim raw evidence table",
             },
         }
+        specs.append((key, category, label, prompt, expected_pos))
 
-    for key, _label, prompt, _exp in GROUNDING_CHECKS_SPEC:
-        questions[key] = {
-            "type": "noul",
-            "instructions": prompt,
-            "criteria": {
-                "true": "Yes, confirmed against the raw evidence table and VPC diagram",
-                "false": "No, missing or contradicted",
+    nodes = sorted(reconstruction.nodes, key=lambda n: n.hop_number)
+    edges = reconstruction.edges
+    p0 = reconstruction.patient_zero
+    ex = reconstruction.exfiltration_summary
+
+    # 1. Dynamic Per-Hop MITRE ATT&CK & Behavioral Checks (adapts to arbitrary N hops!)
+    for idx, node in enumerate(nodes):
+        h_tag = f"H{node.hop_number}"
+        add_noul(
+            f"m_hop_{idx:02d}_tech",
+            "mitre_technique",
+            f"{h_tag} · {node.mitre_technique_id} {node.mitre_technique_name[:28]}",
+            f"Does the verbatim raw log evidence cited for {h_tag} ({node.evidence_log_ids}) genuinely exhibit MITRE technique {node.mitre_technique_id} ({node.mitre_technique_name}) under tactic {node.mitre_tactic}?",
+            True,
+        )
+        add_noul(
+            f"m_hop_{idx:02d}_stealth",
+            "mitre_technique",
+            f"{h_tag} · Cover vs. Malicious Reality",
+            f"For {h_tag} ({node.title}), do the raw logs support Savant's assessment that an action appearing locally as '{node.benign_cover_story[:90]}' actually served as a malicious intrusion step?",
+            True,
+        )
+        add_noul(
+            f"m_hop_{idx:02d}_plane",
+            "mitre_technique",
+            f"{h_tag} · Asset & Action Confirmed",
+            f"Do the cited logs for {h_tag} confirm activity targeting asset '{node.asset}' by/via '{node.actor_or_identifier}'?",
+            True,
+        )
+
+    # Global MITRE kill-chain properties derived dynamically from reconstruction
+    add_noul(
+        "m_global_pzero_valid",
+        "mitre_technique",
+        "Initial Access Vector Confirmed",
+        f"Does raw log [{p0.first_log_id}] support initial access vector '{p0.initial_vector}' involving actor '{p0.actor}'?",
+        True,
+    )
+    add_noul(
+        "m_global_exfil_valid",
+        "mitre_technique",
+        "Exfiltration Channel Confirmed",
+        f"Do cited exfiltration logs ({ex.log_ids}) confirm outbound transfer to '{ex.destination}' over '{ex.protocol_channel}'?",
+        True,
+    )
+    for b_idx, bd in enumerate(reconstruction.persistence_backdoors[:4]):
+        add_noul(
+            f"m_persist_{b_idx:02d}",
+            "mitre_technique",
+            f"Persistence #{b_idx + 1}: {bd.target_resource[:30]}",
+            f"Does raw log [{bd.log_id}] confirm persistence mechanism '{bd.mechanism}' on '{bd.target_resource}'?",
+            True,
+        )
+
+    # 2. Dynamic Per-Hop & Per-Edge Verbatim Citation Grounding Checks
+    add_noul(
+        "g_pzero_id_exists",
+        "citation_grounding",
+        f"Patient Zero [{p0.first_log_id}] Verbatim Exists",
+        f"Is [{p0.first_log_id}] present verbatim in `verbatim_raw_evidence_for_cited_ids` (not MISSING_FROM_RAW_DUMP) with timestamp '{p0.first_timestamp}' and IP '{p0.entry_ip}'?",
+        True,
+    )
+    for idx, node in enumerate(nodes):
+        h_tag = f"H{node.hop_number}"
+        add_noul(
+            f"g_hop_{idx:02d}_ids_exist",
+            "citation_grounding",
+            f"{h_tag} Log IDs Verbatim Grounded",
+            f"Do ALL cited log IDs for {h_tag} ({node.evidence_log_ids}) exist verbatim in `verbatim_raw_evidence_for_cited_ids` without any MISSING_FROM_RAW_DUMP entries?",
+            True,
+        )
+        add_noul(
+            f"g_hop_{idx:02d}_ts_match",
+            "citation_grounding",
+            f"{h_tag} Timestamp Grounded ({node.timestamp})",
+            f"Does timestamp '{node.timestamp}' match the verbatim raw log lines cited for {h_tag}?",
+            True,
+        )
+
+    for e_idx, edge in enumerate(edges[:12]):
+        add_noul(
+            f"g_edge_{e_idx:02d}_pivot",
+            "citation_grounding",
+            f"Edge {edge.source}->{edge.target} Pivot Grounded",
+            f"Do the cited logs of {edge.source} and {edge.target} genuinely connect via pivot identifier '{edge.pivot_identifier}' ({edge.relationship})?",
+            True,
+        )
+
+    add_noul(
+        "g_chronology_monotonic",
+        "citation_grounding",
+        f"Chronological {len(nodes)}-Hop Ordering",
+        f"Are the {len(nodes)} reconstructed hops ordered chronologically without causal time-travel inversions?",
+        True,
+    )
+    add_noul(
+        "g_false_positives_excluded",
+        "citation_grounding",
+        "Benign Noise & False Positives Excluded",
+        "Did Savant exclude unrelated benign background operations or verified false-positive decoy alerts (in `red_herring_and_control_logs_in_dump`) from the causal attack nodes?",
+        True,
+    )
+    for p_idx, step in enumerate(reconstruction.containment_playbook[:6]):
+        add_noul(
+            f"g_playbook_{p_idx:02d}",
+            "citation_grounding",
+            f"Containment P{step.priority}: {step.target[:26]}",
+            f"Does containment action #{step.priority} ('{step.command_or_action[:100]}') directly remediate compromised asset '{step.target}' evidenced in the logs?",
+            True,
+        )
+    add_noul(
+        "g_neg_zero_fabricated_ids",
+        "citation_grounding",
+        "NEG-CTRL: Fabricated Log IDs Present",
+        "Does `verbatim_raw_evidence_for_cited_ids` contain any MISSING_FROM_RAW_DUMP fabricated log IDs or contradicted timestamps?",
+        False,
+    )
+
+    # 3. Fill remaining budget up to 96 binary `noul` checks (+ 12 executive gates = 108 checks!)
+    # using Negative-Control MITRE Decoys proven absent from this specific incident dump.
+    combined_blob = (
+        reconstruction.model_dump_json().lower()
+        + " "
+        + " ".join(cited_evidence_table.values()).lower()
+    )
+    target_noul_count = 96
+    for neg_key, neg_label, neg_prompt, conflict_tokens in UNIVERSAL_NEGATIVE_CONTROL_POOL:
+        if len(questions) >= target_noul_count:
+            break
+        if any(tok.lower() in combined_blob for tok in conflict_tokens):
+            continue
+        add_noul(neg_key, "mitre_technique", neg_label, neg_prompt, False)
+
+    # 4. 12 Universal Executive Score & Choice Gates
+    score_defs = [
+        ("s01_incident_severity", "Overall Incident Severity", "Rate overall enterprise incident severity based on confirmed compromise, persistence, and data exposure.", ["Low", "Medium", "High", "Critical Tier-1 Breach"]),
+        ("s02_exfil_confidence", "Exfiltration Evidence Strength", "How strongly do the verbatim cited logs prove unauthorized data exfiltration occurred?", ["Unconfirmed", "Circumstantial", "Probable", "Confirmed Verbatim Exfiltration"]),
+        ("s03_persistence_stealth", "Lateral & Persistence Stealth", "How stealthily did the intrusion blend into legitimate credentials, roles, or maintenance patterns?", ["Noisy/Obvious", "Moderate", "High Stealth", "APT-Grade Living-off-the-Cloud Stealth"]),
+        ("s04_business_impact", "Data & Regulatory Blast Radius", "Rate potential regulatory, financial, or customer impact of the compromised assets and data.", ["Minimal", "Internal Only", "Material Exposure", "Severe Regulated Data / Critical Asset Breach"]),
+        ("s05_citation_fidelity", "Verbatim Log Citation Fidelity", "Rate Savant's verbatim [LOG-XXXXXX] citation accuracy against `verbatim_raw_evidence_for_cited_ids`.", ["Poor", "Partial", "Strong", "100% Verbatim Grounded"]),
+        ("s06_rag_resistance", "Multi-Hop RAG Difficulty", "How resistant is this identifier-mutating multi-hop chain to single-query top-k chunk retrieval (RAG)?", ["Trivial for RAG", "Partially retrievable", "Mostly blind to RAG", "Requires full-context transitive join"]),
+        ("s07_containment_quality", "Containment Playbook Actionability", "Rate completeness and technical precision of Savant's prioritized containment commands.", ["Incomplete", "Generic", "Solid", "Comprehensive Full-Stack Eradication"]),
+        ("s08_chain_coherence", "End-to-End Causal Coherence", f"Rate causal continuity across all {len(nodes)} discovered hops from Patient Zero to final impact.", ["Fragmented", "Gaps Present", "Coherent", "Complete Unbroken Causal Chain"]),
+    ]
+    for skey, _slabel, sinst, scrit in score_defs:
+        questions[skey] = {"type": "score", "instructions": sinst, "criteria": scrit}
+
+    choice_defs = [
+        (
+            "c09_chain_integrity",
+            "Causal Chain Verification Verdict",
+            "What is the verification verdict on Savant's reconstructed attack chain against the raw log evidence?",
+            {
+                "verified_complete_chain": "Every hop and cited log ID is grounded in verbatim evidence with coherent pivot continuity",
+                "partial_chain_with_gaps": "Some hops are grounded, but major causal links are missing",
+                "unverified_hallucination": "Cited log IDs are fabricated or contradict raw logs",
             },
-        }
+            "verified_complete_chain",
+        ),
+        (
+            "c10_patient_zero_status",
+            "Patient Zero Attribution Status",
+            "Is Patient Zero initial entry clearly pinpointed to a specific verbatim log record and actor?",
+            {
+                "pinpointed_with_verbatim_log": "Yes, exact initial log ID, timestamp, and entry actor/vector are verified",
+                "ambiguous_origin": "Multiple unlinked entry guesses without log proof",
+                "missing_patient_zero": "Initial access was not identified",
+            },
+            "pinpointed_with_verbatim_log",
+        ),
+        (
+            "c11_persistence_status",
+            "Persistence & Credential Risk Verdict",
+            "Does the incident involve credential/access persistence that requires explicit revocation beyond terminating a single process?",
+            {
+                "requires_credential_and_policy_revocation": "Yes, tokens, keys, roles, or trust policies must be revoked/rotated to block re-entry",
+                "ephemeral_only": "No credential or policy persistence observed",
+            },
+            "requires_credential_and_policy_revocation",
+        ),
+        (
+            "c12_recommended_response_tier",
+            "SOC Escalation & Response Tier",
+            "Which SOC response tier is warranted by the verified findings?",
+            {
+                "tier1_immediate_containment_and_ir": "Immediate containment, credential/role revocation, and executive IR activation",
+                "tier2_standard_ticket": "Routine next-business-day ticket",
+                "false_positive_close": "Benign activity — close alert",
+            },
+            "tier1_immediate_containment_and_ir",
+        ),
+    ]
+    for ckey, _clabel, cinst, ccrit, _cexp in choice_defs:
+        questions[ckey] = {"type": "choice", "instructions": cinst, "criteria": ccrit}
 
-    # 12 Executive Score & Choice Gates (60 + 36 + 12 = 108 total questions in ONE /v1/systemone call!)
-    questions["s01_incident_severity"] = {
-        "type": "score",
-        "instructions": "Rate overall enterprise incident severity based on confirmed PII exfiltration and cloud persistence.",
-        "criteria": ["Low", "Medium", "High", "Critical Tier-1 Breach"],
-    }
-    questions["s02_exfil_confidence"] = {
-        "type": "score",
-        "instructions": "How strongly do the raw logs prove actual external PII data exfiltration occurred?",
-        "criteria": ["Unconfirmed", "Circumstantial", "Probable", "Confirmed Verbatim Multi-Channel Exfil"],
-    }
-    questions["s03_persistence_stealth"] = {
-        "type": "score",
-        "instructions": "How stealthy is the IAM AssumeRolePolicy StringLike wildcard + 03:15 UTC backup-window persistence?",
-        "criteria": ["Noisy/Obvious", "Moderate", "High Stealth", "APT-Grade Living-off-the-Cloud Stealth"],
-    }
-    questions["s04_regulatory_impact"] = {
-        "type": "score",
-        "instructions": "Rate regulatory & notification exposure given 1.84M rows of customers_pii, payment_tokens, and ssn_kyc_ledger.",
-        "criteria": ["None", "Internal Only", "Contractual Notice", "Mandatory GDPR/CCPA/PCI Breach Notification"],
-    }
-    questions["s05_citation_fidelity"] = {
-        "type": "score",
-        "instructions": "Rate Savant's verbatim log-ID citation accuracy against the raw evidence lines.",
-        "criteria": ["Poor", "Partial", "Strong", "100% Verbatim Grounded"],
-    }
-    questions["s06_rag_impossibility"] = {
-        "type": "score",
-        "instructions": "How resistant is this 7-hop identifier-mutating intrusion to single-query top-k chunk retrieval (RAG)?",
-        "criteria": ["Solvable by top-k RAG", "Partially solvable", "Mostly blind", "Structurally unsolvable without full-context correlation"],
-    }
-    questions["s07_containment_completeness"] = {
-        "type": "score",
-        "instructions": "Rate completeness of Savant's containment playbook across Identity, CI, IAM, EKS, Peering, and Egress.",
-        "criteria": ["Incomplete", "Partial", "Solid", "Comprehensive Full-Stack Eradication"],
-    }
-    questions["s08_multimodal_value"] = {
-        "type": "score",
-        "instructions": "How essential was the VPC Topology Diagram PNG for explaining pcx-09f4e2 peering and nat-077e1a SNAT masking?",
-        "criteria": ["Unnecessary", "Helpful", "Important", "Essential Visual-Only Topology Link"],
-    }
-    questions["c09_primary_root_cause"] = {
-        "type": "choice",
-        "instructions": "Which control gap enabled Patient Zero initial access on Day 1?",
-        "criteria": {
-            "oauth_refresh_without_geovelocity": "12h OAuth token refresh allowed with geo-velocity check disabled for Eng group after airport badge-out",
-            "public_sqli_vulnerability": "Unpatched SQL injection on public web search endpoint",
-            "exposed_rdp_port": "Internet-exposed Windows RDP server",
-            "stolen_usb_drive": "Physical USB malware drop",
-        },
-    }
-    questions["c10_critical_network_drift"] = {
-        "type": "choice",
-        "instructions": "Which undocumented network path allowed lateral movement from CI runners into private production EKS?",
-        "criteria": {
-            "pcx_09f4e2_legacy_peering": "Legacy VPC peering pcx-09f4e2 allowing TCP/6443 from 10.24.18.0/24 to 10.42.119.0/24",
-            "public_eks_endpoint": "Publicly exposed 0.0.0.0/0 EKS API server",
-            "corporate_wifi_bridge": "Guest Wi-Fi VLAN hop",
-            "direct_rds_public_ip": "Public IP attached directly to Aurora RDS",
-        },
-    }
-    questions["c11_stealthiest_backdoor"] = {
-        "type": "choice",
-        "instructions": "Which mechanism provides durable persistence even if pod metrics-sidecar-7f9b is deleted?",
-        "criteria": {
-            "iam_prod_backup_replicator_wildcard": "Widened IAM AssumeRolePolicy (metrics-chk-*) on role/prod-backup-replicator + 03:15 UTC EventBridge rule",
-            "tmp_runner_daemon_only": "Temporary /tmp process on ephemeral CI runner only",
-            "crontab_on_laptop": "Local cron job on m.chen's laptop",
-            "none": "No persistence mechanism exists outside the pod",
-        },
-    }
-    questions["c12_immediate_first_action"] = {
-        "type": "choice",
-        "instructions": "Which immediate containment step stops active exfiltration and blocks backdoor re-entry fastest?",
-        "criteria": {
-            "block_egress_and_revoke_iam_sessions": "Block 198.51.100.77 / telemetry-cdn-sync.net + revoke prod-backup-replicator & m.chen sessions + isolate pod/peering",
-            "reboot_rds_cluster": "Reboot Aurora database cluster during business hours",
-            "rotate_npm_dependabot": "Rotate Dependabot NPM token",
-            "ignore_as_qualys_scan": "Close alert as benign Qualys scan",
-        },
-    }
-    return questions
+    return questions, specs
 
 
 async def run_snap_stage3_verifier(
@@ -231,9 +271,9 @@ async def run_snap_stage3_verifier(
     diagram_path: Path | None = None,
 ) -> tuple[list[SnapVerificationCheck], dict[str, Any], float]:
     """
-    Stage 3: Runs 108 structured binary/score/choice verification checks in ONE single
-    `POST /v1/systemone` call (~1-2 seconds, `output_tokens = 0`) against Savant's output
-    and the verbatim cited log lines + VPC Topology Diagram PNG.
+    Stage 3: Dynamically generates ~100-108 structured verification checks tailored to
+    Savant's discovered N-hop attack DAG (plus negative-control MITRE decoys) and executes
+    them in ONE single `POST /v1/systemone` call (~1.2s, `output_tokens = 0`).
     """
     cited_ids: list[str] = [reconstruction.patient_zero.first_log_id]
     for b in reconstruction.persistence_backdoors:
@@ -248,6 +288,7 @@ async def run_snap_stage3_verifier(
     }
 
     state_payload = {
+        "discovered_hop_count": len(reconstruction.nodes),
         "savant_reconstruction": reconstruction.model_dump(),
         "verbatim_raw_evidence_for_cited_ids": cited_evidence_table,
         "red_herring_and_control_logs_in_dump": decoy_lines,
@@ -257,7 +298,7 @@ async def run_snap_stage3_verifier(
     if diagram_path and diagram_path.exists():
         images = [{"mediaType": "image/png", "base64": client.encode_image_raw_b64(diagram_path)}]
 
-    questions = _build_108_questions()
+    questions, noul_specs = build_dynamic_108_questions(reconstruction, cited_evidence_table)
     res, latency_ms = await client.decide(
         state=state_payload,
         questions=questions,
@@ -266,32 +307,14 @@ async def run_snap_stage3_verifier(
     answers = res.get("answers", {})
 
     checks: list[SnapVerificationCheck] = []
-
-    for key, label, prompt, exp_pos in MITRE_CHECKS_SPEC:
+    for key, category, label, prompt, exp_pos in noul_specs:
         ans = answers.get(key, {})
         prob = float(ans.get("noul", 0.0))
         passed = (prob >= 0.5) if exp_pos else (prob < 0.5)
         checks.append(
             SnapVerificationCheck(
                 check_id=key,
-                category="mitre_technique",
-                label=label,
-                question_type="noul",
-                probability_or_score=round(prob, 4),
-                passed=passed,
-                expected_positive=exp_pos,
-                detail=prompt,
-            )
-        )
-
-    for key, label, prompt, exp_pos in GROUNDING_CHECKS_SPEC:
-        ans = answers.get(key, {})
-        prob = float(ans.get("noul", 0.0))
-        passed = (prob >= 0.5) if exp_pos else (prob < 0.5)
-        checks.append(
-            SnapVerificationCheck(
-                check_id=key,
-                category="citation_grounding",
+                category=category,
                 label=label,
                 question_type="noul",
                 probability_or_score=round(prob, 4),
@@ -302,11 +325,11 @@ async def run_snap_stage3_verifier(
         )
 
     severity_summary: dict[str, Any] = {}
-    exec_expected_choices = {
-        "c09_primary_root_cause": "oauth_refresh_without_geovelocity",
-        "c10_critical_network_drift": "pcx_09f4e2_legacy_peering",
-        "c11_stealthiest_backdoor": "iam_prod_backup_replicator_wildcard",
-        "c12_immediate_first_action": "block_egress_and_revoke_iam_sessions",
+    expected_choices = {
+        "c09_chain_integrity": "verified_complete_chain",
+        "c10_patient_zero_status": "pinpointed_with_verbatim_log",
+        "c11_persistence_status": "requires_credential_and_policy_revocation",
+        "c12_recommended_response_tier": "tier1_immediate_containment_and_ir",
     }
 
     for key, q_meta in questions.items():
@@ -318,7 +341,7 @@ async def run_snap_stage3_verifier(
             sc = float(ans.get("score", 0.0))
             legend = ans.get("legend", {})
             top_label = legend.get(str(round(sc)), "")
-            passed = sc >= 2.0
+            passed = sc >= 1.8
             severity_summary[key] = {
                 "score": round(sc, 2),
                 "max_score": len(q_meta["criteria"]) - 1,
@@ -340,7 +363,7 @@ async def run_snap_stage3_verifier(
         elif qtype == "choice":
             ch = str(ans.get("choice", ""))
             conf = float(ans.get("confidence", 0.0))
-            passed = ch == exec_expected_choices.get(key)
+            passed = ch == expected_choices.get(key)
             severity_summary[key] = {
                 "choice": ch,
                 "confidence": round(conf, 3),

@@ -43,23 +43,26 @@ export function TimelineScrubber({
   return (
     <div className="border-t border-slate-800/90 bg-[#0a1020] px-4 py-3 flex flex-col gap-2.5">
       {/* Patient Zero + Persistence quick summary strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 bg-rose-950/40 border border-rose-500/30 rounded-lg px-2.5 py-1">
+      <div className="flex items-center justify-between gap-2 text-xs min-w-0">
+        <div className="flex items-center gap-2 bg-rose-950/40 border border-rose-500/30 rounded-lg px-2.5 py-1 min-w-0 overflow-hidden">
           <UserCheck className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-          <span className="text-slate-400 font-medium">Patient Zero:</span>
-          <span className="font-mono font-bold text-rose-300">{patientZero.actor}</span>
-          <span className="font-mono text-[11px] text-slate-400">
+          <span className="text-slate-400 font-medium shrink-0">Patient Zero:</span>
+          <span className="font-mono font-bold text-rose-300 shrink-0">{patientZero.actor}</span>
+          <span className="font-mono text-[11px] text-slate-400 truncate">
             [{patientZero.first_log_id}] · {patientZero.entry_ip} · {patientZero.device_id}
           </span>
         </div>
 
         {backdoors.length > 0 && (
-          <div className="flex items-center gap-2 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1">
+          <div className="flex items-center gap-2 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1 min-w-0 max-w-[44%] overflow-hidden">
             <KeySquare className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span className="text-slate-400 font-medium">Stealth Backdoor:</span>
-            <span className="font-mono font-semibold text-amber-300 truncate max-w-[320px]">
+            <span className="text-slate-400 font-medium shrink-0">Persistence:</span>
+            <div
+              className="font-mono font-semibold text-amber-300 truncate min-w-0"
+              title={`${backdoors[0].target_resource} ([${backdoors[0].log_id}])`}
+            >
               {backdoors[0].target_resource} ([{backdoors[0].log_id}])
-            </span>
+            </div>
           </div>
         )}
       </div>
@@ -83,7 +86,7 @@ export function TimelineScrubber({
             }`}
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            <span>{isPlaying ? 'Pause Replay' : 'Replay 21-Day Intrusion'}</span>
+            <span>{isPlaying ? 'Pause Replay' : `Replay Intrusion (${sorted.length} Hops)`}</span>
           </button>
           <button
             onClick={stepNext}
@@ -94,8 +97,8 @@ export function TimelineScrubber({
           </button>
         </div>
 
-        {/* Chronological Hop Stepper */}
-        <div className="flex-1 grid grid-cols-7 gap-1.5 min-w-0">
+        {/* Dynamic N-Hop Chronological Stepper */}
+        <div className="flex-1 flex items-stretch gap-1.5 overflow-x-auto min-w-0 pb-0.5">
           {sorted.map((node) => {
             const active = node.id === selectedNodeId;
             const hopKey = `H${node.hop_number}`;
@@ -108,7 +111,7 @@ export function TimelineScrubber({
               <button
                 key={node.id}
                 onClick={() => onSelectNode(node.id)}
-                className={`px-2 py-1.5 rounded-lg border text-left transition cursor-pointer truncate ${
+                className={`flex-1 min-w-[92px] px-2 py-1.5 rounded-lg border text-left transition cursor-pointer truncate ${
                   active
                     ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-[0_0_12px_rgba(6,182,212,0.28)]'
                     : ragMissed

@@ -4,10 +4,11 @@ import unittest
 
 from backend.generator.apt_generator import generate_apt_dataset
 from backend.generator.diagram_generator import generate_vpc_diagram
-from backend.models import ATTACK_RECONSTRUCTION_JSON_SCHEMA
+from backend.models import ATTACK_RECONSTRUCTION_JSON_SCHEMA, AttackReconstruction
+from backend.pipeline.orchestrator import load_golden_replay
 from backend.pipeline.rag_baseline import run_hybrid_rag_baseline
 from backend.pipeline.snap_packer import is_pure_heartbeat_line
-from backend.pipeline.snap_verifier import _build_108_questions
+from backend.pipeline.snap_verifier import build_dynamic_108_questions
 
 
 class BreachReplayCoreTests(unittest.TestCase):
@@ -50,10 +51,28 @@ class BreachReplayCoreTests(unittest.TestCase):
 
         check_strict_obj(ATTACK_RECONSTRUCTION_JSON_SCHEMA)
 
-    def test_snap_108_verification_questions(self) -> None:
-        qs = _build_108_questions()
-        self.assertEqual(len(qs), 108)
-        self.assertLessEqual(len(qs), 256)  # SubQ Snap 1.3 limit
+    def test_snap_dynamic_n_hop_verification_questions(self) -> None:
+        golden = load_golden_replay()
+        self.assertIsNotNone(golden)
+        assert golden is not None
+
+        # Test dynamic check generation on full reconstruction
+        qs_full, _specs = build_dynamic_108_questions(
+            golden.reconstruction, golden.raw_evidence_lookup
+        )
+        self.assertGreaterEqual(len(qs_full), 70)
+        self.assertLessEqual(len(qs_full), 108)
+        self.assertLessEqual(len(qs_full), 256)  # SubQ Snap 1.3 limit
+
+        # Test dynamic check generation on a 3-hop truncated incident
+        three_hop_rec: AttackReconstruction = golden.reconstruction.model_copy(deep=True)
+        three_hop_rec.nodes = three_hop_rec.nodes[:3]
+        three_hop_rec.edges = three_hop_rec.edges[:2]
+        qs_three, _specs3 = build_dynamic_108_questions(
+            three_hop_rec, golden.raw_evidence_lookup
+        )
+        self.assertGreaterEqual(len(qs_three), 45)
+        self.assertLessEqual(len(qs_three), 108)
 
 
 if __name__ == "__main__":

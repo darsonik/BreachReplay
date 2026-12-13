@@ -113,12 +113,12 @@ export function SnapMatrix({
         {/* Inspected Cell Detail Card */}
         {selectedCheck && (
           <div className="mt-3 rounded-lg bg-slate-950 border border-slate-700/90 p-3 space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold text-cyan-300 truncate">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <div className="font-mono text-xs font-bold text-cyan-300 truncate min-w-0 flex-1">
                 {selectedCheck.label}
-              </span>
+              </div>
               <span
-                className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold shrink-0 whitespace-nowrap ${
                   selectedCheck.passed
                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                     : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'

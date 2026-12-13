@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import time
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +20,7 @@ CHAFF_PREFIXES = (
 
 
 def is_pure_heartbeat_line(line: str) -> bool:
-    # Format: "[LOG-000001] 2026-11-20T00:00:00Z SOURCE ..."
+    """Identifies deterministic steady-state infrastructure healthcheck/probe chaff."""
     parts = line.split(" ", 2)
     if len(parts) < 3:
         return False
@@ -31,15 +33,23 @@ def is_pure_heartbeat_line(line: str) -> bool:
     )
 
 
+def _event_signature(line: str) -> str:
+    """Extracts a coarse event signature (SOURCE + first key=val) for statistical rarity preservation."""
+    parts = line.split(" ", 4)
+    if len(parts) < 4:
+        return line[:40]
+    return f"{parts[2]}:{parts[3][:32]}"
+
+
 def _build_stage1_questions() -> dict[str, dict[str, Any]]:
     return {
         "strip_heartbeat_chaff": {
             "type": "noul",
             "instructions": (
-                "Can pure steady-state infrastructure healthcheck lines (KUBE_PROBE /healthz 200, "
-                "ALB_HEALTH /ping 200, PROM_SCRAPE node-exporter up, CW_METRICS NOMINAL_IDLE) in "
-                "this window be safely stripped while keeping all identity, CI/CD, cloud audit, "
-                "container, storage, and network flow records?"
+                "Can pure steady-state infrastructure healthcheck lines (such as KUBE_PROBE /healthz 200, "
+                "ALB_HEALTH /ping 200, PROM_SCRAPE node-exporter up, or CW_METRICS NOMINAL_IDLE) in "
+                "this window be safely stripped while keeping 100% of identity, CI/CD, cloud audit, "
+                "container, process, storage, and network flow records?"
             ),
             "criteria": {
                 "true": "Healthcheck lines carry zero authentication, state mutation, or lateral-movement causality",
@@ -49,15 +59,13 @@ def _build_stage1_questions() -> dict[str, dict[str, Any]]:
         "contains_suspicious_pivot": {
             "type": "noul",
             "instructions": (
-                "Does the operational telemetry in this window contain a potential intrusion indicator "
-                "or subtle lateral pivot (e.g., OAuth token refresh right after airport badge-out, "
-                "CI workflow modification spawning background helpers, SSM kubeconfig decryption, "
-                "cross-VPC traffic over pcx-09f4e2 to port 6443, privileged pod creation, IAM AssumeRolePolicy "
-                "wildcard widening, hidden .chk/ S3 staging, or high-entropy DNS TXT / chunked HTTPS egress)?"
+                "Does the operational telemetry in this window contain any potential security anomaly, "
+                "unusual credential usage, privilege escalation, cross-boundary lateral movement, "
+                "configuration/policy drift, sensitive data staging, or anomalous outbound egress?"
             ),
             "criteria": {
-                "true": "At least one subtle cross-boundary credential, workflow, IAM, pod, or exfiltration anomaly is present",
-                "false": "Only routine corporate VPN logins, standard PR merges, and normal ETL reads",
+                "true": "At least one subtle or overt security-relevant anomaly or pivot is present",
+                "false": "Only routine baseline user logins, normal builds, and standard service reads",
             },
         },
         "anomaly_severity": {
@@ -67,7 +75,7 @@ def _build_stage1_questions() -> dict[str, dict[str, Any]]:
                 "Routine baseline enterprise operations",
                 "Minor benign operational noise or blocked edge scan",
                 "Subtle credential, workflow, or lateral movement pivot",
-                "High-confidence persistence backdoor, PII staging, or active exfiltration",
+                "High-confidence persistence backdoor, sensitive data staging, or active exfiltration",
             ],
         },
         "dominant_tactic": {
@@ -75,13 +83,13 @@ def _build_stage1_questions() -> dict[str, dict[str, Any]]:
             "instructions": "Which MITRE ATT&CK stage best characterizes any suspicious activity in this window?",
             "criteria": {
                 "benign_baseline": "Routine enterprise activity or verified false-positive scan/MFA noise",
-                "initial_access": "Post-departure OAuth token refresh or anomalous residential ISP session",
-                "execution_cicd": "CI workflow modification or self-hosted runner background process",
-                "credential_access": "IAM role assumption harvesting decrypted SSM kubeconfig or secrets",
-                "lateral_movement": "Cross-VPC peering connection to EKS API or privileged sidecar pod creation",
-                "persistence": "IAM trust policy Condition wildcard widening or scheduled EventBridge rule",
-                "collection_staging": "RDS PII snapshot export or hidden S3 prefix (.chk/) staging",
-                "exfiltration": "Large SNAT-masked HTTPS egress or high-entropy DNS TXT queries",
+                "initial_access": "Suspicious initial authentication, OAuth/SSO token abuse, or external entry",
+                "execution_cicd": "Workflow, build script, command, or background process execution",
+                "credential_access": "Secret store, parameter, key, or metadata credential harvesting",
+                "lateral_movement": "Cross-network, bastion, container, or remote service pivot",
+                "persistence": "IAM policy widening, new access key, scheduled task, or durable implant",
+                "collection_staging": "Database export or sensitive archive staging in storage",
+                "exfiltration": "Anomalous external outbound transfer or covert DNS/HTTPS egress",
             },
         },
     }
@@ -94,13 +102,12 @@ async def run_snap_stage1_packer(
     max_window_eval_lines: int = 1200,
 ) -> tuple[list[str], list[SnapWindowScore], float]:
     """
-    Stage 1: Parallel SubQ Snap 1.3 (`POST /v1/systemone`) triage across all 14 chronological windows.
-    Evaluates each window alongside the VPC Topology Diagram PNG, strips pure steady-state healthcheck
-    chaff when Snap confirms `strip_heartbeat_chaff.noul >= 0.5`, and packs 100% of operational &
-    high-signal lines (~2.3M-2.5M tokens) into Savant's single-pass context window.
+    Stage 1: Scenario-agnostic parallel SubQ Snap 1.3 (`POST /v1/systemone`) triage across
+    chronological telemetry windows. Uses statistical signature rarity so rare low-and-slow
+    events are always surfaced to Snap without hardcoded scenario keywords, strips pure
+    steady-state probe chaff when `strip_heartbeat_chaff.noul >= 0.5`, and preserves 100%
+    of non-chaff operational lines for Savant's single-pass context window.
     """
-    import time
-
     t0 = time.perf_counter()
     questions = _build_stage1_questions()
     images = None
@@ -114,35 +121,13 @@ async def run_snap_stage1_packer(
         op_lines = [ln for ln in lines if not is_pure_heartbeat_line(ln)]
         chaff_lines = [ln for ln in lines if is_pure_heartbeat_line(ln)]
 
-        # Ensure Snap sees every unique event + any SOC_ALERT/needle + representative chaff sample
-        # while staying fast and compact inside Snap's 384K window & 6M TPM org budget.
-        priority_ops = [
-            ln
-            for ln in op_lines
-            if any(
-                kw in ln
-                for kw in (
-                    "PHYS_BADGE",
-                    "oauth2.token.refresh",
-                    "push_workflow",
-                    "CI_RUNNER",
-                    "GetParameter",
-                    "pcx-09f4e2",
-                    " verb=create ",
-                    "otel-helper",
-                    "UpdateAssumeRolePolicy",
-                    "IAM_DIFF",
-                    "RDS_AUDIT",
-                    ".chk/",
-                    "telemetry-cdn-sync.net",
-                    "SOC_ALERT",
-                    "WAF_BLOCK",
-                )
-            )
-        ]
+        # Statistical rarity preservation: keep ALL rare event signatures (occurring <= 12 times
+        # in the window) + uniform sample of high-frequency operational lines — zero scenario hints!
+        sig_counts = Counter(_event_signature(ln) for ln in op_lines)
+        rare_ops = [ln for ln in op_lines if sig_counts[_event_signature(ln)] <= 12]
         step = max(1, len(op_lines) // max(1, max_window_eval_lines))
         sampled_ops = op_lines[::step]
-        merged_eval = list(dict.fromkeys(priority_ops + sampled_ops))
+        merged_eval = list(dict.fromkeys(rare_ops + sampled_ops))[: max_window_eval_lines + 250]
         chaff_sample = chaff_lines[:40]
 
         state_payload = {

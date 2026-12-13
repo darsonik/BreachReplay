@@ -145,22 +145,22 @@ Generates 21 days (`2026-11-20` to `2026-12-10`) of chronological `[LOG-XXXXXX]`
    - `anomaly_severity` (`score`, 0–3 scale) & `dominant_tactic` (`choice` across 8 MITRE stages).
 3. Concatenates 100% of non-chaff operational telemetry into a **2,249,059-prompt-token** payload (~6.3 MB UTF-8, well under the 25 MiB inline HTTP body cap).
 
-### Stage 2: Single-Pass 2.25M-Token Attack DAG Reconstruction (`savant_reconstructor.py`)
-1. Sends **one `POST /v1/chat/completions` request** to `subq-savant-1.4` containing:
-   - Principal DFIR system instructions enforcing chronological hop ordering, transitive pivot resolution, red-herring exclusion, and verbatim `[LOG-XXXXXX]` citation grounding.
-   - `vpc_topology.png` (`image_url`) + all 23,409 timestamped operational log events.
+### Stage 2: Blind Single-Pass Attack DAG Reconstruction (`savant_reconstructor.py`)
+1. Sends **one `POST /v1/chat/completions` request** to `subq-savant-1.4` with **zero scenario-specific hints or fixed hop-count assumptions**:
+   - Scenario-agnostic DFIR system instructions instruct Savant to organically discover **however many causal hops ($N \ge 1$, `H0..H{N-1}`) and branching lateral/persistence paths** exist in any log dump, while excluding benign noise and false-positive alerts.
+   - Optional `vpc_topology.png` (`image_url`) + all packed operational log events.
    - `response_format={"type": "json_schema", "json_schema": {"name": "breach_reconstruction", "strict": True, "schema": ATTACK_RECONSTRUCTION_JSON_SCHEMA}}` (every nested object enforces `additionalProperties: False` and complete `required` lists, validated by `tests/test_breachreplay.py`).
    - Deterministic `prompt_cache_key` (`breachreplay-incident-<sha256[:16]>`) + `x-session-id` header.
 2. Extracts both `message.reasoning` (Savant's internal forensic Chain-of-Thought) and `message.content` (validated into Pydantic `AttackReconstruction`).
-3. **Prompt-Cached Follow-Up Interrogation (`ask_cached_forensic_question`):** Re-sends the exact identical 2.25M-token `[system, user]` message prefix + prior assistant JSON + analyst question with the same `prompt_cache_key`, enabling Savant's prefix cache (`usage.prompt_tokens_details.cached_tokens`) to answer follow-up remediation and counterfactual queries rapidly.
+3. **Prompt-Cached Follow-Up Interrogation (`ask_cached_forensic_question`):** Re-sends the exact identical `[system, user]` message prefix + prior assistant JSON + analyst question with the same `prompt_cache_key`, enabling Savant's prefix cache (`usage.prompt_tokens_details.cached_tokens`) to answer follow-up remediation and counterfactual queries rapidly.
 
-### Stage 3: 108-Check System-One Verification Matrix (`snap_verifier.py`)
-1. Collects every `[LOG-XXXXXX]` ID cited by Savant and looks up the verbatim line in the raw dump (`MISSING_FROM_RAW_DUMP` if fabricated), bundling Savant's JSON + verbatim cited lines + red-herring control lines + `vpc_topology.png` into `state`.
-2. Executes **one single `POST /v1/systemone` call** evaluating **108 questions simultaneously** (well within Snap 1.3's 256-question ceiling, `output_tokens: 0`, ~1.19s latency):
-   - **36 Positive MITRE ATT&CK Gates (`noul`):** Must score $P(\text{yes}) \ge 0.5$ (e.g., `T1078.004`, `T1528`, `T1195.002`, `T1552.005`, `T1610`, `T1609`, `T1098.001`, `T1530`, `T1048.003`, `T1071.004`).
-   - **24 Negative-Control Decoy Gates (`noul`):** Techniques *absent* from the breach (Ransomware `T1486`, Kerberoasting `T1558.003`, RDP `T1021.001`, Word Macros, Cryptomining, CloudTrail `StopLogging`, Tor C2, or misattributing Patient Zero to `k.sharma@acmecorp.io`) that **must score $P(\text{yes}) < 0.5$** to pass—proving calibrated probability discrimination rather than blind affirmation.
-   - **36 Citation Grounding Gates (`noul`):** Confirms every cited log ID, actor, IP, commit hash, STS key, SSM path, `pcx-09f4e2` peering link, pod IP/PID, IAM wildcard, `.chk/` prefix, and containment step matches raw evidence.
-   - **12 Executive Risk & Root-Cause Gates (`8 score` + `4 choice`):** Produces probability-weighted severity ratings and categorical root-cause confirmations.
+### Stage 3: Dynamic $N$-Hop System-One Verification Matrix (`snap_verifier.py`)
+1. Collects every `[LOG-XXXXXX]` ID cited by Savant and looks up the verbatim line in the raw dump (`MISSING_FROM_RAW_DUMP` if fabricated), bundling Savant's JSON + verbatim cited lines + red-herring control lines + optional `vpc_topology.png` into `state`.
+2. Dynamically generates **up to 108 structured questions tailored directly to Savant's discovered $N$ hops and edges** (`build_dynamic_108_questions`) and executes them in **one single `POST /v1/systemone` call** (well within Snap 1.3's 256-question ceiling, `output_tokens: 0`, ~1.2s latency):
+   - **Dynamic Per-Hop & Kill-Chain MITRE Gates (`noul`):** Generated directly for each discovered hop $H_0 \dots H_{N-1}$, Patient Zero, Persistence Backdoors, and Exfiltration Summary ($P(\text{yes}) \ge 0.5$).
+   - **Dynamic Negative-Control MITRE Decoy Gates (`noul`):** Automatically selects absent techniques from `UNIVERSAL_NEGATIVE_CONTROL_POOL` (e.g., Ransomware `T1486`, Kerberoasting `T1558.003`, RDP `T1021.001`, Word Macros, Cryptomining, CloudTrail `StopLogging`, Tor C2) that **must score $P(\text{yes}) < 0.5$**—proving calibrated discrimination on any arbitrary log dump.
+   - **Dynamic Verbatim Citation & Edge Continuity Gates (`noul`):** Confirms every cited log ID for each hop $H_i$ exists verbatim, timestamps match, every edge $E_j$'s pivot identifier connects cleanly, and zero fabricated log IDs exist.
+   - **12 Universal Executive Risk & Verdict Gates (`8 score` + `4 choice`):** Produces probability-weighted severity ratings and categorical verification verdicts across any enterprise incident.
 
 ---
 
