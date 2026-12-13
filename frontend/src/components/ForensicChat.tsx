@@ -6,7 +6,9 @@ import {
   Loader2,
   Send,
   ShieldAlert,
+  Sparkles,
   TerminalSquare,
+  Zap,
 } from 'lucide-react';
 import type { ContainmentAction } from '../types';
 
@@ -34,6 +36,7 @@ const QUICK_PROMPTS = [
 export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatProps) {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [chatMode, setChatMode] = useState<'replay' | 'live'>('replay');
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
@@ -51,19 +54,31 @@ export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatP
         headers,
         body: JSON.stringify({
           question: trimmed,
-          mode: 'auto',
+          mode: chatMode,
           prompt_cache_key: promptCacheKey,
         }),
       });
-      const data = await resp.json();
+
+      const rawText = await resp.text();
+      let data: Record<string, unknown> = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error(rawText.slice(0, 200) || `HTTP ${resp.status}`);
+      }
+
+      if (!resp.ok) {
+        throw new Error(String(data.detail || `HTTP ${resp.status}`));
+      }
+
       setTurns((prev) => [
         {
           question: trimmed,
-          answer: data.answer || data.detail || 'No response returned.',
-          cachedTokens: data.cached_tokens || 0,
-          promptTokens: data.prompt_tokens || 0,
-          latencyMs: data.latency_ms || 0,
-          mode: data.mode || 'replay',
+          answer: String(data.answer || 'No response returned.'),
+          cachedTokens: Number(data.cached_tokens || 0),
+          promptTokens: Number(data.prompt_tokens || 0),
+          latencyMs: Number(data.latency_ms || 0),
+          mode: String(data.mode || chatMode),
         },
         ...prev,
       ]);
@@ -71,7 +86,7 @@ export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatP
       setTurns((prev) => [
         {
           question: trimmed,
-          answer: `Request error: ${String(err)}`,
+          answer: `Request error: ${err instanceof Error ? err.message : String(err)}`,
           cachedTokens: 0,
           promptTokens: 0,
           latencyMs: 0,
@@ -94,14 +109,41 @@ export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatP
     <div className="p-4 space-y-4">
       {/* Prompt-Cached Follow-Up Analyst Interrogation */}
       <div className="rounded-xl bg-slate-900/90 border border-cyan-500/35 p-3.5 space-y-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-300">
-            <DatabaseZap className="w-4 h-4" />
-            <span>Prompt-Cached Forensic Interrogation</span>
+            <DatabaseZap className="w-4 h-4 shrink-0" />
+            <span>Prompt-Cached Forensic Q&amp;A</span>
           </div>
-          <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">
-            key: {promptCacheKey.slice(0, 22)}…
-          </span>
+
+          {/* Mode Toggle: Instant Cached Trace (default for snappy demo playback) vs Live SubQ Savant API */}
+          <div className="flex items-center rounded-lg bg-slate-950 border border-slate-800 p-0.5 text-[10px] font-mono">
+            <button
+              type="button"
+              onClick={() => setChatMode('replay')}
+              title="Instant response from verified cached trace (<50ms)"
+              className={`flex items-center gap-1 px-2 py-0.5 rounded-md transition cursor-pointer ${
+                chatMode === 'replay'
+                  ? 'bg-cyan-500/25 text-cyan-200 font-bold'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Zap className="w-3 h-3" />
+              <span>Instant Cache</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setChatMode('live')}
+              title="Send full 2.25M-token prefix + question live to subq-savant-1.4"
+              className={`flex items-center gap-1 px-2 py-0.5 rounded-md transition cursor-pointer ${
+                chatMode === 'live'
+                  ? 'bg-violet-500/30 text-violet-200 font-bold'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Live API</span>
+            </button>
+          </div>
         </div>
 
         {/* One-Click DFIR Chips */}
@@ -130,13 +172,13 @@ export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatP
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask Savant across the cached 2.3M-token incident context..."
-            className="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
+            placeholder="Ask Savant across the cached 2.25M-token incident context..."
+            className="flex-1 min-w-0 rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="px-3 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="px-3 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-200 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
           >
             {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
             <span>Ask</span>
@@ -152,7 +194,9 @@ export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatP
                 className="rounded-lg bg-[#050811] border border-slate-800 p-3 space-y-1.5 text-xs"
               >
                 <div className="flex items-center justify-between gap-2 text-[10.5px] font-mono text-cyan-300 min-w-0">
-                  <div className="font-bold truncate min-w-0 flex-1">Q: {t.question}</div>
+                  <div className="font-bold truncate min-w-0 flex-1" title={t.question}>
+                    Q: {t.question}
+                  </div>
                   <span className="shrink-0 whitespace-nowrap text-emerald-400">
                     cached: {t.cachedTokens.toLocaleString()} toks · {(t.latencyMs / 1000).toFixed(2)}s
                   </span>
@@ -169,7 +213,7 @@ export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatP
       {/* Prioritized Eradication & Containment Playbook */}
       <div className="space-y-2">
         <div className="flex items-center gap-1.5 text-xs font-bold text-rose-300">
-          <ShieldAlert className="w-4 h-4" />
+          <ShieldAlert className="w-4 h-4 shrink-0" />
           <span>Prioritized Full-Stack Containment Playbook ({playbook.length} Steps)</span>
         </div>
 
@@ -179,16 +223,18 @@ export function ForensicChat({ playbook, promptCacheKey, apiKey }: ForensicChatP
               key={idx}
               className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 space-y-1.5"
             >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 font-mono text-[10px] font-bold text-rose-300">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 font-mono text-[10px] font-bold text-rose-300 shrink-0">
                     P{step.priority}
                   </span>
-                  <span className="text-xs font-bold text-slate-100">{step.target}</span>
+                  <div className="text-xs font-bold text-slate-100 truncate" title={step.target}>
+                    {step.target}
+                  </div>
                 </div>
                 <button
                   onClick={() => copyCmd(idx, step.command_or_action)}
-                  className="flex items-center gap-1 text-[10px] font-mono text-slate-400 hover:text-slate-200 cursor-pointer"
+                  className="flex items-center gap-1 text-[10px] font-mono text-slate-400 hover:text-slate-200 shrink-0 cursor-pointer"
                 >
                   {copiedIdx === idx ? (
                     <>
